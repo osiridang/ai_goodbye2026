@@ -5,3 +5,4 @@ orders.json
 orders.tmp
 # 작업 중 백업
 ai_qr.*.html
+.vercel

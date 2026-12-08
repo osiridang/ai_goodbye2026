@@ -3,10 +3,9 @@
   python3 server.py          이 컴퓨터에서만 접속
   python3 server.py --lan    같은 와이파이의 휴대폰에서도 접속
 
-손님 화면: /          관리자 화면: /admin
+손님 화면: /          관리자 화면: /admin (로그인 없음: 접속할 수 있는 누구나 주문을 보고 완료 처리 가능)
 주문은 같은 폴더의 orders.json 에 저장됩니다.
 """
-import base64
 import json
 import socket
 import sys
@@ -18,8 +17,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "orders.json"
-PORT = 8765
-ADMIN_ID, ADMIN_PW = "infox", "infox"
+PORT = 3009
 # 여기 적힌 파일만 내보낸다 (백업 파일, 서버 코드, 주문 파일은 접속 불가)
 PAGES = {"/": "ai_qr.html", "/ai_qr.html": "ai_qr.html", "/admin": "admin.html", "/admin.html": "admin.html"}
 lock = threading.Lock()
@@ -49,10 +47,6 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
-    def is_admin(self):
-        expected = "Basic " + base64.b64encode(f"{ADMIN_ID}:{ADMIN_PW}".encode()).decode()
-        return self.headers.get("Authorization") == expected
-
     def read_json(self):
         length = int(self.headers.get("Content-Length") or 0)
         if not 0 < length <= 4096:
@@ -70,8 +64,6 @@ class Handler(BaseHTTPRequestHandler):
         if path in PAGES:
             return self.send(200, (ROOT / PAGES[path]).read_bytes(), "text/html; charset=utf-8")
         if path == "/api/orders":
-            if not self.is_admin():
-                return self.send(401, {"error": "login"})
             with lock:
                 return self.send(200, load())
         self.send(404, {"error": "not found"})
@@ -98,8 +90,6 @@ class Handler(BaseHTTPRequestHandler):
                     save(load() + [order])
                 return self.send(201, {"ok": True})
             if path == "/api/status":
-                if not self.is_admin():
-                    return self.send(401, {"error": "login"})
                 if data["status"] not in ("pending", "done"):
                     raise ValueError("status")
                 with lock:

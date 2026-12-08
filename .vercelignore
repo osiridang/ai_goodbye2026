@@ -1,0 +1,6 @@
+.DS_Store
+__pycache__
+server.py
+orders.json
+orders.tmp
+ai_qr.*.html
