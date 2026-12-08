@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>주문 현황 · 관리자</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; min-height: 100vh; background: #070712; color: #ECEFFF; font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif; padding: 20px 14px 60px; }
+        main { max-width: 760px; margin: 0 auto; }
+        h1 { font-size: 24px; margin: 0 0 14px; color: #38E8F5; }
+        [hidden] { display: none !important; }
+        form { max-width: 340px; margin: 60px auto; display: grid; gap: 10px; }
+        input { font-size: 17px; padding: 13px; border-radius: 10px; border: 1px solid #2B3A63; background: #12122A; color: #fff; }
+        button { font: inherit; font-weight: 700; border: 0; border-radius: 10px; padding: 12px 16px; cursor: pointer; background: #23234A; color: #ECEFFF; }
+        button.primary { background: #FF3D8B; color: #fff; }
+        button[aria-pressed="true"] { background: #38E8F5; color: #070712; }
+        .bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+        .summary { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 14px; }
+        .summary div { background: #12122A; border: 1px solid #2B3A63; border-radius: 10px; padding: 8px 4px; text-align: center; font-size: 13px; color: #8B93B8; }
+        .summary b { display: block; font-size: 24px; color: #fff; }
+        .summary .waiting { border-color: #FF3D8B; }
+        article { display: flex; gap: 14px; align-items: center; background: #12122A; border: 2px solid #FF3D8B; border-radius: 14px; padding: 14px; margin-bottom: 10px; }
+        article.done { border-color: #2B3A63; opacity: .55; }
+        .table { flex: none; width: 58px; height: 58px; border-radius: 12px; background: #38E8F5; color: #070712; display: grid; place-items: center; font-size: 30px; font-weight: 900; }
+        .body { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+        .who { font-size: 18px; font-weight: 800; color: #38E8F5; margin-bottom: 2px; }
+        .items { font-size: 20px; font-weight: 700; }
+        .meta { font-size: 14px; color: #8B93B8; margin-top: 3px; }
+        .note { font-size: 15px; color: #F5E663; margin-top: 3px; }
+        .note.none { color: #8B93B8; font-size: 14px; }
+        .note:not(.none) { display: inline-block; margin-top: 6px; padding: 4px 10px; border-radius: 8px; background: rgba(245,230,99,.14); font-weight: 700; font-size: 17px; }
+        #message { text-align: center; color: #FF8CBB; min-height: 22px; }
+    </style>
+</head>
+<body>
+<main>
+    <a href="/" style="color:#8B93B8;font-size:15px;text-decoration:none">← 손님 화면</a>
+    <form id="login">
+        <h1>관리자 로그인</h1>
+        <input id="user" placeholder="아이디" autocomplete="username" autocapitalize="off" required>
+        <input id="pass" type="password" placeholder="비밀번호" autocomplete="current-password" required>
+        <button class="primary">로그인</button>
+    </form>
+    <p id="message" role="status"></p>
+
+    <section id="board" hidden>
+        <h1>주문 현황 <span id="count"></span></h1>
+        <div class="summary" id="summary"></div>
+        <div class="bar">
+            <button type="button" data-filter="pending" aria-pressed="true">대기 중</button>
+            <button type="button" data-filter="all" aria-pressed="false">전체</button>
+            <button type="button" id="logout" style="margin-left:auto">로그아웃</button>
+        </div>
+        <div id="list"></div>
+    </section>
+</main>
+<script>
+    const $ = id => document.getElementById(id);
+    let auth = sessionStorage.getItem('admin-auth');
+    let filter = 'pending';
+    let orders = [];
+    let timer = null;
+
+    const el = (tag, cls, text) => {
+        const node = document.createElement(tag);
+        if (cls) node.className = cls;
+        if (text !== undefined) node.textContent = text; // 손님 입력은 항상 글자로만 표시
+        return node;
+    };
+
+    function render() {
+        const waiting = orders.filter(o => o.status !== 'done');
+        $('count').textContent = `· 대기 ${waiting.length}건`;
+        $('summary').replaceChildren(...[1, 2, 3, 4, 5].map(n => {
+            const count = waiting.filter(o => o.tableNum === n).length;
+            const box = el('div', count ? 'waiting' : '', `${n}번 테이블`);
+            box.prepend(el('b', '', String(count)));
+            return box;
+        }));
+        // 대기 중은 먼저 들어온 순서, 전체는 최신 순서
+        const list = filter === 'pending' ? waiting : [...orders].reverse();
+        $('list').replaceChildren(...(list.length ? list.map(order => {
+            const done = order.status === 'done';
+            const card = el('article', done ? 'done' : '');
+            const body = el('div', 'body');
+            const time = new Date(order.createdAt).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit', hour12: false });
+            const named = order.nickname && order.nickname !== `${order.tableNum}번 테이블`;
+            body.append(el('div', 'who', named ? order.nickname : '이름 없음'), el('div', 'items', order.items), el('div', 'meta', time));
+            body.append(el('div', order.note ? 'note' : 'note none', `요청사항: ${order.note || '없음'}`));
+            const button = el('button', done ? '' : 'primary', done ? '되돌리기' : '완료');
+            button.onclick = () => setStatus(order.id, done ? 'pending' : 'done');
+            card.append(el('div', 'table', String(order.tableNum)), body, button);
+            return card;
+        }) : [el('p', 'meta', filter === 'pending' ? '대기 중인 주문이 없습니다.' : '아직 주문이 없습니다.')]));
+    }
+
+    function showLogin(message) {
+        clearTimeout(timer);
+        auth = null;
+        sessionStorage.removeItem('admin-auth');
+        $('board').hidden = true;
+        $('login').hidden = false;
+        $('message').textContent = message || '';
+    }
+
+    async function refresh() {
+        clearTimeout(timer);
+        if (!auth) return;
+        try {
+            const res = await fetch('/api/orders', { headers: { Authorization: auth } });
+            if (res.status === 401) return showLogin('아이디 또는 비밀번호가 맞지 않습니다.');
+            if (!res.ok) throw new Error(res.status);
+            orders = await res.json();
+            sessionStorage.setItem('admin-auth', auth);
+            $('login').hidden = true;
+            $('board').hidden = false;
+            $('message').textContent = '';
+            render();
+        } catch (e) {
+            $('message').textContent = '서버에 연결할 수 없습니다. server.py 가 실행 중인지 확인해 주세요.';
+        }
+        timer = setTimeout(refresh, 3000);
+    }
+
+    async function setStatus(id, status) {
+        try {
+            const res = await fetch('/api/status', {
+                method: 'POST',
+                headers: { Authorization: auth, 'Content-Type': 'application/json' },
+                body: JSON.stringify({ id, status })
+            });
+            if (!res.ok) throw new Error(res.status);
+        } catch (e) {
+            $('message').textContent = '상태를 바꾸지 못했습니다. 다시 눌러주세요.';
+        }
+        refresh();
+    }
+
+    $('login').onsubmit = event => {
+        event.preventDefault();
+        auth = 'Basic ' + btoa(unescape(encodeURIComponent(`${$('user').value}:${$('pass').value}`)));
+        $('pass').value = '';
+        refresh();
+    };
+    $('logout').onclick = () => showLogin();
+    document.querySelectorAll('[data-filter]').forEach(button => button.onclick = () => {
+        filter = button.dataset.filter;
+        document.querySelectorAll('[data-filter]').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+        render();
+    });
+    refresh();
+</script>
+</body>
+</html>

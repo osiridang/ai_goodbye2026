@@ -1,0 +1,1814 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎉 12월 10일(목), AI부 연말 파티 & 테이블 주문 🏆</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 한국어 팝아트 카툰 웹폰트 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Do+Hyeon&family=Jua&family=Noto+Sans+KR:wght@500;700;900&display=swap" rel="stylesheet">
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        :root {
+            --comic-ink: #111827;
+            --comic-yellow: #FACC15;
+            --comic-pink: #EC4899;
+            --comic-cyan: #06B6D4;
+            --comic-lime: #4ADE80;
+            --comic-red: #EF4444;
+            --comic-cream: #FFFDF5;
+        }
+
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background-color: #FACC15;
+            background-image: 
+                radial-gradient(#111827 1.5px, transparent 1.5px),
+                radial-gradient(#EC4899 1.5px, #FACC15 1.5px);
+            background-size: 26px 26px;
+            background-position: 0 0, 13px 13px;
+            color: var(--comic-ink);
+            overflow-x: hidden;
+        }
+
+        .font-comic-title {
+            font-family: 'Black Han Sans', sans-serif;
+            letter-spacing: -0.02em;
+        }
+
+        .font-comic-cute {
+            font-family: 'Jua', 'Do Hyeon', sans-serif;
+        }
+
+        /* 연구소 아지트 메뉴판 레드 썬버스트 배경 */
+        .menu-poster-bg {
+            background-color: #DC2626;
+            background-image:
+                radial-gradient(rgba(250, 204, 21, 0.28) 1.6px, transparent 1.6px),
+                repeating-conic-gradient(from 0deg at 50% 15%, #DC2626 0deg 10deg, #B91C1C 10deg 20deg);
+            background-size: 20px 20px, 100% 100%;
+        }
+
+        /* 만화책 패널 & 카드 스타일 */
+        .comic-panel {
+            background-color: var(--comic-cream);
+            border: 3.5px solid var(--comic-ink);
+            box-shadow: 6px 6px 0px var(--comic-ink);
+        }
+
+        .comic-card-sm {
+            border: 3px solid var(--comic-ink);
+            box-shadow: 4px 4px 0px var(--comic-ink);
+        }
+
+        .comic-btn {
+            border: 3px solid var(--comic-ink);
+            box-shadow: 4px 4px 0px var(--comic-ink);
+            transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease;
+            cursor: pointer;
+        }
+        .comic-btn:hover {
+            transform: translate(-1px, -1px);
+            box-shadow: 5px 5px 0px var(--comic-ink);
+        }
+        .comic-btn:active {
+            transform: translate(3px, 3px);
+            box-shadow: 1px 1px 0px var(--comic-ink);
+        }
+
+        /* 말풍선 꼬리 */
+        .speech-bubble {
+            position: relative;
+            background: #FFFFFF;
+            border: 3px solid var(--comic-ink);
+            box-shadow: 4px 4px 0px var(--comic-ink);
+        }
+        .speech-bubble::before {
+            content: '';
+            position: absolute;
+            top: -16px;
+            left: 34px;
+            border-width: 0 14px 16px 14px;
+            border-style: solid;
+            border-color: transparent transparent var(--comic-ink) transparent;
+        }
+        .speech-bubble::after {
+            content: '';
+            position: absolute;
+            top: -11px;
+            left: 37px;
+            border-width: 0 11px 13px 11px;
+            border-style: solid;
+            border-color: transparent transparent #FFFFFF transparent;
+        }
+
+        /* 상단 흐르는 마퀴 티커 */
+        @keyframes comicMarquee {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-comic-marquee {
+            display: flex;
+            width: max-content;
+            animation: comicMarquee 16s linear infinite;
+        }
+
+        /* 로봇 바운스 애니메이션 */
+        @keyframes mascotDance {
+            0%, 100% { transform: translateY(0px) rotate(-2deg); }
+            50% { transform: translateY(-8px) rotate(2.5deg); }
+        }
+        .animate-mascot {
+            animation: mascotDance 1.8s ease-in-out infinite;
+            transform-origin: bottom center;
+        }
+
+        /* 배지 펄스 */
+        @keyframes comicPop {
+            0%, 100% { transform: scale(1) rotate(-6deg); }
+            50% { transform: scale(1.09) rotate(4deg); }
+        }
+        .animate-badge-pop {
+            animation: comicPop 1.6s ease-in-out infinite;
+        }
+
+        /* 뷰 전환 애니메이션 */
+        @keyframes viewFadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .view-section {
+            animation: viewFadeIn 0.22s ease-out;
+        }
+
+        /* 이퀄라이저 */
+        @keyframes eqJump {
+            0%, 100% { height: 25%; }
+            50% { height: 100%; }
+        }
+        .eq-bar {
+            width: 3.5px;
+            background-color: #111827;
+            border-radius: 2px;
+            height: 28%;
+        }
+        .eq-playing .eq-bar:nth-child(1) { animation: eqJump 0.45s ease-in-out infinite 0.0s; }
+        .eq-playing .eq-bar:nth-child(2) { animation: eqJump 0.35s ease-in-out infinite 0.1s; }
+        .eq-playing .eq-bar:nth-child(3) { animation: eqJump 0.50s ease-in-out infinite 0.2s; }
+        .eq-playing .eq-bar:nth-child(4) { animation: eqJump 0.40s ease-in-out infinite 0.05s; }
+
+        /* 슬롯 머신 진동 */
+        @keyframes slotRumble {
+            0%, 100% { transform: translateY(0); }
+            25% { transform: translateY(-5px); }
+            75% { transform: translateY(5px); }
+        }
+        .slot-spinning {
+            animation: slotRumble 0.1s linear infinite;
+        }
+
+        /* ===== 차분한 테마 (이 블록을 지우면 원래 디자인으로 돌아갑니다) ===== */
+        body { background: #F5F5F4 !important; }
+        body > div:first-of-type.overflow-hidden, .animate-badge-pop, .speech-bubble::before, .speech-bubble::after { display: none !important; }
+        .animate-mascot { animation: none !important; }
+        .font-comic-title, .font-comic-cute { font-family: 'Noto Sans KR', sans-serif !important; font-weight: 700; }
+        svg text { font-family: 'Noto Sans KR', sans-serif; }
+        .comic-panel, .comic-card-sm, .comic-btn, .speech-bubble {
+            border: 1px solid #E5E7EB !important;
+            box-shadow: 0 1px 2px rgba(0,0,0,.05) !important;
+        }
+        .comic-btn:hover { transform: none; filter: brightness(.96); }
+        .comic-btn:active { transform: scale(.98); }
+        [class*="border-[#111827]"], [class*="border-[#FACC15]"] { border-color: #E5E7EB !important; border-width: 1px !important; }
+        [class*="shadow-["] { box-shadow: none !important; }
+        [class*="rotate-"] { transform: none !important; }
+        .menu-poster-bg { background: #1F2937 !important; }
+        [class~="bg-[#EF4444]"], [class~="bg-[#DC2626]"] { background-color: #1F2937 !important; }
+        [class~="bg-[#EC4899]"] { background-color: #DB4A68 !important; color: #fff !important; }
+        [class~="bg-[#FACC15]"], [class~="bg-[#FEF08A]"], [class~="bg-[#FEF9C3]"] { background-color: #FFF1F4 !important; }
+        [class~="bg-[#06B6D4]"], [class~="bg-[#4ADE80]"], [class~="bg-[#DCFCE7]"] { background-color: #F3F4F6 !important; }
+        [class~="bg-[#FFFDF5]"] { background-color: #fff !important; }
+        [class*="from-[#"] { background-image: none !important; background-color: #F3F4F6 !important; }
+        [class~="text-[#EC4899]"], [class~="text-[#DC2626]"], [class~="text-[#EF4444]"] { color: #DB4A68 !important; }
+        [class~="text-[#FACC15]"], [class~="text-[#FEF08A]"] { color: #fff !important; }
+        [class~="bg-[#FACC15]"][class~="text-[#FACC15]"], [class~="bg-[#FEF08A]"][class~="text-[#DC2626]"] { color: #A82A47 !important; }
+        [class~="ring-[#FACC15]"] { --tw-ring-color: #DB4A68 !important; }
+
+        /* 하단 메뉴 */
+        nav.fixed { left: 12px !important; right: 12px !important; bottom: calc(12px + env(safe-area-inset-bottom)) !important; max-width: 476px; margin: 0 auto;
+            background: #fff !important; border: 1px solid #EEE !important; border-radius: 26px; padding: 6px !important; box-shadow: 0 10px 30px rgba(17,24,39,.16); }
+        nav.fixed .nav-tab-btn { background: transparent !important; border: 0 !important; border-radius: 20px !important; color: #4B5563 !important;
+            font-size: 14px !important; line-height: 1.2; gap: 4px; padding: 9px 2px !important; transition: background .2s, color .2s; }
+        nav.fixed .nav-tab-btn svg { width: 24px; height: 24px; stroke-width: 2.2; }
+        nav.fixed .nav-tab-btn[class~="bg-[#FACC15]"] { background: #DB4A68 !important; color: #fff !important; }
+
+        .countdown-overlay { position: absolute; left: 8px; right: 8px; bottom: 8px; padding: 8px; border-radius: 14px; background: transparent; }
+
+        /* 파티 메뉴판 코랄 배경 (홈 카드 + 메뉴 탭) */
+        .menu-poster-bg, #view-home button[onclick="switchTab('menu')"] { background: #DB4A68 !important; }
+
+        /* 글꼴: 주아체 (이 블록을 지우면 이전 글꼴로 돌아갑니다) */
+        body, button, input, select, textarea, svg text, .font-comic-title, .font-comic-cute { font-family: 'Jua', 'Noto Sans KR', sans-serif !important; }
+        body { font-synthesis: none; letter-spacing: .01em; }
+
+        /* 글자 크기 약 2px 키움 */
+        body { font-size: 18px; }
+        .text-\[10px\] { font-size: 12px !important; }
+        .text-\[11px\] { font-size: 13px !important; }
+        .text-xs { font-size: 14px !important; line-height: 1.45 !important; }
+        .text-sm { font-size: 16px !important; line-height: 1.5 !important; }
+        .text-base { font-size: 18px !important; }
+        .text-lg { font-size: 20px !important; }
+        .text-xl { font-size: 22px !important; }
+
+        .countdown-art { margin-bottom: 0; position: relative; top: -30px; }
+
+        /* 홈 '게임 참여하기' 카드: 노랑 */
+        #view-home button[onclick="switchTab('game')"] { background: #FACC15 !important; border-color: #FACC15 !important; }
+        #view-home button[onclick="switchTab('game')"] span { color: #111827 !important; }
+
+        /* 로봇 뒤 반짝이 */
+        .twinkle { transform-box: fill-box; transform-origin: center; animation: twinkle 1.8s ease-in-out infinite backwards; }
+        @keyframes twinkle { 0%, 100% { opacity: .15; transform: scale(.4); } 50% { opacity: 1; transform: scale(1.15) rotate(20deg); } }
+
+        #view-home > section:first-of-type { padding-top: 16px; }
+        .bgm-corner { position: absolute; top: 12px; left: 12px; z-index: 5; height: 34px; padding: 0 10px; font-size: 13px; }
+
+        /* 플립 시계 카운트다운 */
+        .countdown-overlay div:has(> [id^="cd-"]) { background: #111827 !important; border-color: #111827 !important; padding: 6px 5px !important; }
+        .countdown-overlay div:has(> [id^="cd-"]) div { color: #9CA3AF !important; }
+        .countdown-overlay [id^="cd-"] { display: none; }
+        .flip { position: relative; height: 44px; margin-bottom: 4px; perspective: 220px; font: 700 28px/44px 'Helvetica Neue', Arial, sans-serif; }
+        .countdown-overlay .flip div { position: absolute; left: 0; right: 0; height: 22px; overflow: hidden; background: #2D3748; backface-visibility: hidden; }
+        .countdown-overlay .flip.flip div[class] { color: #FB923C !important; text-shadow: 0 0 8px rgba(251,146,60,.6); }
+        .flip div span { display: block; height: 44px; }
+        .flip .top, .flip .flap-top { top: 0; border-radius: 7px 7px 0 0; border-bottom: 1px solid #0B0F17; transform-origin: bottom; }
+        .flip .bottom, .flip .flap-bottom { top: 22px; border-radius: 0 0 7px 7px; transform-origin: top; }
+        .flip .bottom span, .flip .flap-bottom span { transform: translateY(-22px); }
+        .flip .flap-top, .flip .flap-bottom { visibility: hidden; }
+        .flip.go .flap-top { visibility: visible; animation: flipTop .25s ease-in forwards; }
+        .flip.go .flap-bottom { visibility: visible; transform: rotateX(90deg); animation: flipBottom .25s ease-out .25s forwards; }
+        @keyframes flipTop { to { transform: rotateX(-90deg); } }
+        @keyframes flipBottom { to { transform: rotateX(0deg); } }
+
+        /* 로봇 배: 글자가 오른쪽에서 왼쪽으로 흐름 */
+        .belly-text { animation: bellyRun 2.8s linear infinite; }
+        @keyframes bellyRun { from { transform: translateX(95px); } to { transform: translateX(-95px); } }
+
+        /* 홈 제목 크게 */
+        #view-home h1 { font-size: 36px !important; line-height: 1.05 !important; }
+        #view-home h1 > span.block { font-size: 40px; margin-bottom: 0; }
+
+        /* 로봇 손 흔들기 */
+        .arm { animation: waveLeft .9s ease-in-out infinite alternate; }
+        .arm-left { transform-origin: 132px 146px; }
+        .arm-right { transform-origin: 228px 146px; animation-name: waveRight; }
+        @keyframes waveLeft { from { transform: rotate(-16deg); } to { transform: rotate(7deg); } }
+        @keyframes waveRight { from { transform: rotate(16deg); } to { transform: rotate(-7deg); } }
+
+        .countdown-art rect.glasses { fill: #EC4899; stroke: #111827; stroke-width: 3; }
+        .countdown-art line.glasses { stroke: #EC4899; }
+
+        .table-btn { height: 52px; border-radius: 12px; border: 2px solid #D1D5DB; background: #fff; color: #111827; font-size: 22px; font-weight: 900; }
+        .table-btn[aria-pressed="true"] { background: #FACC15; border-color: #111827; }
+
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* 디자인 전환 도구 (좌측 하단) */
+        #theme-switch { position: fixed; left: 12px; bottom: calc(100px + env(safe-area-inset-bottom)); z-index: 40; display: flex; gap: 4px; padding: 4px;
+            border-radius: 999px; background: rgba(17,24,39,.9); box-shadow: 0 6px 18px rgba(0,0,0,.25); }
+        #theme-switch button { border: 0; border-radius: 999px; padding: 6px 11px; font-size: 12px; color: #9CA3AF; background: transparent; }
+        #theme-switch button[aria-pressed="true"] { background: #fff; color: #111827; }
+
+        /* ===================== B안: 네온 나이트 ===================== */
+        body.theme-b { --cyan: #38E8F5; --pink: #FF3D8B; --gold: #F5E663; --ink: #ECEFFF; --muted: #8B93B8;
+            --panel: rgba(18,18,38,.82); --line: rgba(56,232,245,.22);
+            background: radial-gradient(120% 60% at 85% 0%, rgba(255,61,139,.20), transparent 60%),
+                        radial-gradient(100% 55% at 0% 35%, rgba(56,232,245,.14), transparent 60%),
+                        linear-gradient(rgba(120,130,255,.07) 1px, transparent 1px) 0 0 / 100% 32px,
+                        linear-gradient(90deg, rgba(120,130,255,.07) 1px, transparent 1px) 0 0 / 32px 100%,
+                        #07071200 !important;
+            background-color: #070712 !important; background-attachment: fixed !important; color: var(--ink) !important; }
+        body.theme-b, body.theme-b button, body.theme-b input, body.theme-b .font-comic-title, body.theme-b .font-comic-cute, body.theme-b svg text {
+            font-family: 'IBM Plex Sans KR', sans-serif !important; }
+
+        /* 패널·카드 */
+        body.theme-b .comic-panel, body.theme-b .comic-card-sm, body.theme-b .speech-bubble {
+            background: var(--panel) !important; border: 1px solid var(--line) !important; border-radius: 14px !important;
+            box-shadow: 0 0 0 1px rgba(255,255,255,.02) inset, 0 12px 32px rgba(0,0,0,.45) !important; }
+        body.theme-b [class~="bg-white"], body.theme-b [class~="bg-[#FFFDF5]"], body.theme-b [class*="from-[#"],
+        body.theme-b [class~="bg-[#06B6D4]"], body.theme-b [class~="bg-[#4ADE80]"], body.theme-b [class~="bg-[#DCFCE7]"],
+        body.theme-b [class~="bg-[#FEF9C3]"], body.theme-b [class~="bg-[#FEF08A]"], body.theme-b [class~="bg-[#FACC15]"],
+        body.theme-b [class~="bg-slate-200"], body.theme-b [class~="bg-[#111827]"], body.theme-b [class~="bg-[#1F2937]"] {
+            background-color: rgba(30,30,62,.72) !important; }
+        body.theme-b [class*="text-[#111827]"], body.theme-b [class*="text-slate-"], body.theme-b h1, body.theme-b h2, body.theme-b h3 { color: var(--ink) !important; }
+        body.theme-b [class*="text-slate-"] { color: var(--muted) !important; }
+        body.theme-b [class*="border-"] { border-color: var(--line) !important; }
+        body.theme-b input { background: rgba(7,7,18,.7) !important; border: 1px solid var(--line) !important; color: var(--ink) !important; }
+        body.theme-b input:focus { outline: none; border-color: var(--cyan) !important; box-shadow: 0 0 12px rgba(56,232,245,.35); }
+
+        /* 버튼·포인트 */
+        body.theme-b .comic-btn { border: 1px solid var(--line) !important; border-radius: 10px !important; color: var(--ink) !important; }
+        body.theme-b [class~="bg-[#EC4899]"], body.theme-b button[onclick="submitTableOrder()"], body.theme-b button[onclick="joinGame()"] {
+            background: linear-gradient(100deg, var(--pink), #8A3DFF) !important; color: #fff !important; border: 0 !important;
+            box-shadow: 0 0 18px rgba(255,61,139,.45) !important; }
+        body.theme-b [class~="text-[#EC4899]"], body.theme-b [class~="text-[#DC2626]"], body.theme-b [class~="text-[#EF4444]"] { color: var(--pink) !important; }
+        body.theme-b [class~="text-[#FACC15]"], body.theme-b [class~="text-[#4ADE80]"] { color: var(--cyan) !important; }
+
+        /* 제목 */
+        body.theme-b #view-home h1 { color: var(--ink) !important; font-size: 25px !important; line-height: 1.25 !important; font-weight: 500; letter-spacing: .02em; }
+        body.theme-b #view-home h1 > span.block { font-family: 'Orbitron', sans-serif !important; font-weight: 800; font-size: 31px; margin-bottom: 8px; white-space: nowrap;
+            color: #fff !important; text-shadow: -2px 0 rgba(255,61,139,.85), 2px 0 rgba(56,232,245,.85), 0 0 18px rgba(138,61,255,.8); }
+        body.theme-b #view-home > section:first-of-type { padding-top: 56px; }
+
+        /* 로봇 */
+        body.theme-b .countdown-art [fill="#FFFFFF"] { fill: #1B1B3A; }
+        body.theme-b .countdown-art [stroke="#111827"] { stroke: var(--cyan); }
+        body.theme-b .countdown-art [fill="#111827"] { fill: #05050D; }
+        body.theme-b .countdown-art [fill="#EC4899"] { fill: var(--pink); }
+        body.theme-b .countdown-art { filter: drop-shadow(0 0 7px rgba(56,232,245,.45)); }
+        body.theme-b .countdown-art rect.glasses { fill: #FF3D8B; stroke: #fff; stroke-width: 1.5; filter: drop-shadow(0 0 5px #FF3D8B); }
+        body.theme-b .countdown-art line.glasses { stroke: #FF3D8B; }
+        body.theme-b .belly-text { fill: #39FF14; filter: drop-shadow(0 0 4px #39FF14); }
+
+        /* 시계 */
+        body.theme-b .countdown-overlay div:has(> [id^="cd-"]) { background: rgba(7,7,18,.9) !important; border: 1px solid var(--line) !important; border-radius: 10px !important; }
+        body.theme-b .countdown-overlay .flip { font-family: 'Orbitron', sans-serif; font-size: 22px; }
+        body.theme-b .countdown-overlay .flip div { background: #14142C; }
+        body.theme-b .countdown-overlay .flip.flip div[class] { color: var(--cyan) !important; text-shadow: 0 0 10px rgba(56,232,245,.8); }
+
+        /* 바로가기 카드 */
+        body.theme-b .menu-poster-bg, body.theme-b #view-home button[onclick="switchTab('menu')"] {
+            background: linear-gradient(135deg, rgba(255,61,139,.28), rgba(138,61,255,.16) 55%, rgba(18,18,38,.9)) !important;
+            border: 1px solid rgba(255,61,139,.55) !important; box-shadow: 0 0 24px rgba(255,61,139,.22) !important; }
+        body.theme-b #view-home button[onclick="switchTab('game')"] { background: rgba(18,18,38,.9) !important; border: 1px solid var(--gold) !important; box-shadow: 0 0 20px rgba(245,230,99,.2) !important; }
+        body.theme-b #view-home button[onclick="switchTab('game')"] span { color: var(--gold) !important; }
+
+        /* 테이블 번호 */
+        body.theme-b .table-btn { background: rgba(7,7,18,.8); border: 1px solid var(--line); color: var(--ink); font-family: 'Orbitron', sans-serif !important; }
+        body.theme-b .table-btn[aria-pressed="true"] { background: var(--cyan); border-color: var(--cyan); color: #070712; box-shadow: 0 0 18px rgba(56,232,245,.6); }
+
+        /* 하단 메뉴·도구 */
+        body.theme-b nav.fixed { background: rgba(12,12,28,.92) !important; border: 1px solid var(--line) !important; border-radius: 18px; backdrop-filter: blur(10px); }
+        body.theme-b nav.fixed .nav-tab-btn { color: var(--muted) !important; border-radius: 12px !important; }
+        body.theme-b nav.fixed .nav-tab-btn[class~="bg-[#FACC15]"] { background: rgba(56,232,245,.12) !important; color: var(--cyan) !important; box-shadow: 0 0 0 1px var(--cyan) inset, 0 0 16px rgba(56,232,245,.35); }
+        body.theme-b #theme-switch { background: rgba(12,12,28,.92); border: 1px solid var(--line); }
+        body.theme-b #theme-switch button[aria-pressed="true"] { background: var(--pink); color: #fff; }
+        body.theme-b .mood-chip[class~="bg-[#FACC15]"] { border-color: var(--cyan) !important; color: var(--cyan) !important; box-shadow: 0 0 12px rgba(56,232,245,.4) !important; }
+        body.theme-b #toast { background: #14142C !important; color: var(--cyan) !important; border: 1px solid var(--cyan) !important; }
+        /* B안 배경: 네온 블록 우주 */
+        #neon-bg { display: none; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: #04031a; }
+        #neon-bg svg { width: 100%; height: 100%; display: block; }
+        body.theme-b #neon-bg { display: block; }
+        body.theme-b { background: #04031a !important; }
+        body.theme-b .comic-panel { background: rgba(14,12,40,.74) !important; backdrop-filter: blur(5px); }
+        body.theme-b #view-home > section:first-of-type { background: transparent !important; border: 0 !important; box-shadow: none !important; backdrop-filter: none; }
+        body.theme-b #view-home > section:first-of-type > .relative > div:first-child { background: transparent !important; border: 0 !important; box-shadow: none !important; }
+        body.theme-b #view-home .speech-bubble { background: rgba(14,12,40,.62) !important; backdrop-filter: blur(4px); }
+        body.theme-b nav.fixed .nav-tab-btn.nav-tab-btn { color: #fff !important; }
+        body.theme-b nav.fixed .nav-tab-btn[class~="bg-[#FACC15]"] { color: #FF3D8B !important; background: rgba(255,61,139,.14) !important; box-shadow: 0 0 0 1px #FF3D8B inset, 0 0 16px rgba(255,61,139,.4); }
+        nav.fixed .nav-tab-btn:focus { outline: none; }
+        /* 홈 제목: 지마켓 산스 (GOODBUY 2026 줄은 기존 글꼴 유지) */
+        @font-face { font-family: 'GmarketSans'; font-weight: 700; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansBold.woff') format('woff'); }
+        #view-home h1 { font-family: 'GmarketSans', sans-serif !important; font-weight: 700 !important; letter-spacing: -.01em; }
+        body:not(.theme-b) #view-home h1 > span.block { font-family: 'Jua', sans-serif; font-weight: 400; }
+        /* 홈 제목 타자 효과 */
+        .type-char { position: relative; opacity: 0; animation: typeIn .01s linear forwards; }
+        .type-char::after { content: ''; position: absolute; right: -3px; top: 8%; width: 3px; height: 84%; background: currentColor; opacity: 0; animation: typeCursor .11s step-end; animation-delay: inherit; }
+        .type-char:last-child::after { animation: typeCursorBlink .8s step-end 4; animation-delay: var(--d); }
+        @keyframes typeIn { to { opacity: 1; } }
+        @keyframes typeCursor { from, to { opacity: 1; } }
+        @keyframes typeCursorBlink { 0% { opacity: 1; } 50% { opacity: 0; } }
+        /* 메뉴 수식어: 네모 테두리 없이 */
+        #menu-grid span.truncate.truncate { border: 0 !important; background: transparent !important; box-shadow: none !important; padding: 0 !important; max-width: none !important; font-size: 12px !important; letter-spacing: -.03em; min-width: 0; margin-left: 4px; }
+        /* 담은 메뉴 하단 고정 바 */
+        #cart-bar { display: none; position: fixed; left: 12px; right: 12px; bottom: calc(108px + env(safe-area-inset-bottom)); max-width: 476px; margin: 0 auto; z-index: 35;
+            padding: 10px; border-radius: 20px; background: #fff; border: 1px solid #EEE; box-shadow: 0 10px 30px rgba(17,24,39,.22); }
+        body.has-cart[data-tab="menu"] #cart-bar { display: block; }
+        body.has-cart[data-tab="menu"] main { padding-bottom: 250px; }
+        body.has-cart[data-tab="menu"] #theme-switch { bottom: calc(232px + env(safe-area-inset-bottom)); }
+        #cart-bar-items { display: flex; gap: 6px; overflow-x: auto; margin-bottom: 8px; }
+        #cart-bar-items button { flex: none; border: 0; border-radius: 999px; padding: 6px 11px; font-size: 14px; background: #F3F4F6; color: #111827; }
+        #cart-bar-items b { color: #DB4A68; }
+        #cart-bar-items i { font-style: normal; opacity: .45; margin-left: 2px; }
+        #cart-bar-order { width: 100%; border: 0; border-radius: 13px; padding: 11px; font-size: 16px; color: #fff; background: #DB4A68; }
+        body.theme-b #cart-bar { background: rgba(12,12,28,.94); border: 1px solid rgba(255,61,139,.5); box-shadow: 0 0 24px rgba(255,61,139,.25); }
+        body.theme-b #cart-bar-items button { background: #1E1E3E; color: #fff; }
+        body.theme-b #cart-bar-items b { color: #38E8F5; }
+        body.theme-b #cart-bar-order { background: linear-gradient(100deg, #FF3D8B, #8A3DFF); }
+        /* B안 홈 메뉴판 카드: 글자가 보이도록 배경 불투명하게 */
+        body.theme-b #view-home button[onclick="switchTab('menu')"] { background: linear-gradient(135deg, rgba(92,20,70,.95), rgba(40,18,80,.95) 55%, rgba(14,12,40,.96)) !important; }
+        body.theme-b #view-home button[onclick="switchTab('menu')"] { border: 4px solid #FF3D8B !important; box-shadow: 0 0 20px rgba(255,61,139,.6) !important; }
+        #neon-bg svg { filter: blur(2.5px) brightness(.8); transform: scale(1.03); }
+        /* 홈: 제목·로봇·시계·안내를 카드 하나로 */
+        #view-home > section:first-of-type > .relative > div:first-child,
+        body.theme-b #view-home > section:first-of-type > .relative > div:first-child { background: transparent !important; border: 0 !important; box-shadow: none !important; }
+        #view-home .speech-bubble, body.theme-b #view-home .speech-bubble { background: transparent !important; border: 0 !important; border-top: 1px solid rgba(139,147,184,.3) !important;
+            border-radius: 0 !important; box-shadow: none !important; backdrop-filter: none; padding: 14px 4px 0 !important; text-align: center; }
+        body.theme-b #view-home > section:first-of-type { background: rgba(14,12,40,.62) !important; border: 1px solid rgba(56,232,245,.35) !important; border-radius: 22px !important;
+            box-shadow: 0 0 24px rgba(56,232,245,.18) !important; }
+        /* BGM 버튼: 어두운 배경에서도 보이게 */
+        body.theme-b .bgm-corner.bgm-corner { background: rgba(12,12,28,.92) !important; border: 2px solid #38E8F5 !important; box-shadow: 0 0 14px rgba(56,232,245,.55) !important; height: 40px; }
+        body.theme-b .bgm-corner .eq-bar { background: #38E8F5; }
+        body.theme-b .bgm-corner .bgm-note { color: #38E8F5; font-size: 22px; line-height: 1; text-shadow: 0 0 8px #38E8F5; }
+        body.theme-b #countdown-status { padding: 0 !important; border: 0 !important; background: transparent !important; box-shadow: none !important; }
+        /* 플립 시계 크게·밝게 */
+        body.theme-b .countdown-overlay { left: 0; right: 0; }
+        body.theme-b .countdown-overlay div:has(> [id^="cd-"]) { background: #05050F !important; border: 2px solid #38E8F5 !important; box-shadow: 0 0 14px rgba(56,232,245,.45) !important; padding: 5px 4px !important; }
+        body.theme-b .countdown-overlay .flip.flip { height: 56px; font-size: 27px; line-height: 56px; }
+        body.theme-b .countdown-overlay .flip.flip div[class] { height: 28px; background: #23234A; color: #fff !important; text-shadow: 0 0 8px #38E8F5, 0 0 16px rgba(56,232,245,.7); }
+        body.theme-b .countdown-overlay .flip.flip div[class] span { height: 56px; }
+        body.theme-b .countdown-overlay .flip.flip .bottom, body.theme-b .countdown-overlay .flip.flip .flap-bottom { top: 28px; }
+        body.theme-b .countdown-overlay .flip.flip .bottom span, body.theme-b .countdown-overlay .flip.flip .flap-bottom span { transform: translateY(-28px); }
+        body.theme-b .countdown-overlay div:has(> [id^="cd-"]) > div:not(.flip) { color: #38E8F5 !important; font-size: 12px !important; letter-spacing: .06em; }
+        /* 선글라스 번쩍 */
+        .glint { opacity: .95; animation: glint 2.4s ease-in-out infinite; }
+        .glint-star { opacity: 0; transform-box: fill-box; transform-origin: center; animation: glintStar 2.4s ease-in-out infinite; }
+        @keyframes glint { 0% { transform: translateX(0); } 35%, 100% { transform: translateX(110px); } }
+        @keyframes glintStar { 0%, 22%, 55%, 100% { opacity: 0; transform: scale(0) rotate(0deg); } 36% { opacity: 1; transform: scale(1.4) rotate(45deg); } }
+        /* 오시는 길 버튼 */
+        .way-btn { margin-left: 6px; border: 0; border-radius: 999px; padding: 3px 11px; font-size: 12px; color: #fff; background: #FF3D8B; box-shadow: 0 0 10px rgba(255,61,139,.55); vertical-align: 1px; }
+        /* 안내 정보 위 여백·구분선 제거 */
+        #view-home .speech-bubble, body.theme-b #view-home .speech-bubble { border-top: 0 !important; margin-top: 0 !important; padding-top: 0 !important; }
+        #view-home .countdown-overlay { bottom: 0; padding-bottom: 4px; }
+        #view-home > section:first-of-type > .relative { margin-bottom: 0 !important; }
+        #view-home > section:first-of-type > .relative > div:first-child { margin-bottom: 0 !important; padding-bottom: 82px !important; }
+        /* 제목 위 날짜 */
+        .hero-date { margin-bottom: 8px; text-align: center; font-family: 'Orbitron', 'IBM Plex Sans KR', sans-serif; font-weight: 800; font-size: 20px; letter-spacing: .08em; color: #38E8F5; text-shadow: 0 0 10px rgba(56,232,245,.7); }
+        .countdown-art { overflow: visible; }
+        #view-home > section:first-of-type > .relative > div:first-child { overflow: visible !important; }
+        #view-home .countdown-overlay { z-index: 20; }
+        /* 카운트다운 문구: 네온 블루 */
+        body.theme-b #view-home .countdown-overlay .flex span, body.theme-b #countdown-status { color: #00D4FF !important; text-shadow: 0 0 6px rgba(0,212,255,.9), 0 0 14px rgba(0,120,255,.8); }
+        #cart-bar-items:empty { display: none; }
+        #cart-bar-order:disabled { opacity: .75; cursor: default; }
+        /* 주문 CTA 강화: 담은 메뉴가 있을 때 크게, 빛나며 두근거림 */
+        body.theme-b #cart-bar-order:not(:disabled) { padding: 16px 12px; font-size: 20px; font-weight: 700; letter-spacing: -.01em; border: 2px solid #fff; border-radius: 16px;
+            background: linear-gradient(100deg, #FF1F7A, #FF3D8B 45%, #8A3DFF); position: relative; overflow: hidden; animation: ctaPulse 1.2s ease-in-out infinite; }
+        body.theme-b #cart-bar-order:not(:disabled)::after { content: ''; position: absolute; top: 0; bottom: 0; width: 50px; left: -70px; transform: skewX(-20deg); background: rgba(255,255,255,.45); animation: ctaShine 2.4s ease-in-out infinite; }
+        body.theme-b #cart-bar-order:not(:disabled)::before { content: '▶ '; font-size: 15px; }
+        body.theme-b #cart-bar-order:disabled { background: #23234A; color: #8B93B8; opacity: 1; }
+        @keyframes ctaPulse { 0%, 100% { box-shadow: 0 0 10px rgba(255,61,139,.6); transform: scale(1); } 50% { box-shadow: 0 0 28px rgba(255,61,139,1), 0 0 48px rgba(138,61,255,.7); transform: scale(1.025); } }
+        @keyframes ctaShine { 0% { left: -70px; } 55%, 100% { left: 115%; } }
+        /* 주문 흐름: 하단 바에서 1→2→3 단계 진행 */
+        body[data-tab="menu"] #cart-bar { display: block; }
+        body[data-tab="menu"] main { padding-bottom: 300px; }
+        #view-menu #table-picker, #view-menu section:has(#cart-items-container) { display: none; }
+        #cart-bar-guide { margin: 0 2px 8px; font-size: 15px; font-weight: 700; color: #fff; line-height: 1.45; }
+        #cart-bar-guide b { display: inline-block; width: 22px; height: 22px; line-height: 22px; margin-right: 4px; border-radius: 50%; text-align: center; font-size: 13px; background: #38E8F5; color: #070712; }
+        #cart-bar-guide em { font-style: normal; color: #38E8F5; }
+        #cart-bar-tables { display: none; grid-template-columns: repeat(5, 1fr); gap: 7px; }
+        #cart-bar[data-step="table"] #cart-bar-tables { display: grid; }
+        #cart-bar-extra { display: none; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 8px; }
+        #cart-bar[data-step="order"] #cart-bar-extra { display: grid; }
+        #cart-bar-extra input { min-width: 0; padding: 8px 10px !important; font-size: 16px !important; border-radius: 10px !important; }
+        #cart-bar-order { display: none; }
+        #cart-bar[data-step="order"] #cart-bar-order { display: block; }
+        #cart-bar-items .change-table { margin-left: auto; background: transparent !important; color: #8B93B8 !important; font-size: 13px; box-shadow: none; }
+        /* 주문 확정 화면 */
+        #order-confirm { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 22px; background: rgba(3,2,15,.86); backdrop-filter: blur(6px); }
+        #order-confirm[hidden] { display: none; }
+        #order-confirm .box { width: 100%; max-width: 420px; padding: 34px 22px 22px; text-align: center; border-radius: 26px; background: #12122A; border: 3px solid #38E8F5; box-shadow: 0 0 40px rgba(56,232,245,.55); animation: confirmPop .35s cubic-bezier(.2,1.5,.4,1); }
+        #order-confirm .mark { width: 92px; height: 92px; margin: 0 auto 18px; border-radius: 50%; display: grid; place-items: center; font-size: 56px; font-weight: 900; background: #38E8F5; color: #070712; }
+        #order-confirm h2 { font-size: 34px; line-height: 1.3; font-family: 'GmarketSans', sans-serif; color: #fff !important; }
+        #order-confirm .tno { margin-top: 16px; font-size: 24px; font-weight: 700; color: #38E8F5; }
+        #order-confirm .items { margin-top: 8px; font-size: 20px; line-height: 1.6; white-space: pre-line; color: #ECEFFF; }
+        #order-confirm .help { word-break: keep-all; margin-top: 12px; font-size: 18px; font-weight: 700; color: #F5E663; }
+        #order-confirm .help:empty { display: none; }
+        #order-confirm button { width: 100%; margin-top: 24px; padding: 16px; font-size: 20px; font-weight: 700; border: 0; border-radius: 14px; color: #fff; background: linear-gradient(100deg, #FF3D8B, #8A3DFF); }
+        #order-confirm.failed .box { border-color: #F5E663; box-shadow: 0 0 40px rgba(245,230,99,.45); }
+        #order-confirm.failed .mark { background: #F5E663; }
+        @keyframes confirmPop { from { opacity: 0; transform: scale(.7); } to { opacity: 1; transform: scale(1); } }
+        .admin-corner { position: absolute; top: 12px; right: 12px; z-index: 5; height: 40px; display: flex; align-items: center; padding: 0 6px; font-size: 12px; color: rgba(139,147,184,.65); }
+        /* 관리자 화면에서 돌아올 때도 제목이 가리지 않게 위 여백 확보 */
+        body.theme-b #view-home > section:first-of-type { padding-top: 60px; }
+        body.theme-b #order-nickname.need-name { border: 2px solid #F5E663 !important; box-shadow: 0 0 12px rgba(245,230,99,.6); }
+        /* 남아 있던 흰 상자 제거 */
+        body.theme-b [class~="bg-slate-50"], body.theme-b [class~="bg-slate-100"] { background-color: rgba(7,7,18,.55) !important; border-color: rgba(56,232,245,.22) !important; }
+        /* 빈 목록 안내는 상자 없이 글자만 */
+        body.theme-b #live-orders-container > [class~="bg-slate-50"] { background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 6px 4px !important; font-weight: 400; font-size: 14px !important; }
+        /* 버튼이 아닌 배지는 테두리 없이 */
+        body.theme-b main span.comic-card-sm, body.theme-b main span[class*="rounded-full"], body.theme-b main span[class*="rounded-lg"] { border: 0 !important; box-shadow: none !important; }
+        #neon-bg .float { animation: blockFloat 5s ease-in-out infinite alternate; }
+        @keyframes blockFloat { from { transform: translateY(-9px); } to { transform: translateY(11px); } }
+    </style>
+</head>
+<body class="theme-b min-h-screen flex flex-col items-center relative">
+
+    <!-- 최상단 코믹 파티 티커 -->
+    <div class="w-full bg-[#111827] text-[#FACC15] py-1.5 overflow-hidden border-b-4 border-[#111827] z-20">
+        <div class="animate-comic-marquee font-comic-cute text-xs sm:text-sm tracking-wide flex items-center gap-6">
+            <span>★ 12월 10일(목) 저녁 AI부 연말 파티 ★</span>
+            <span class="text-[#06B6D4]">📍 AZIT 스튜디오 집결!</span>
+            <span class="text-[#EC4899]">🏆 상금 쟁탈전 & 테이블 번호로 즉시 주문!</span>
+            <span class="text-[#4ADE80]">💳 재민대리(카드보유) 상시 대기 중!</span>
+            <span>★ 12월 10일(목) 저녁 AI부 연말 파티 ★</span>
+            <span class="text-[#06B6D4]">📍 AZIT 스튜디오 집결!</span>
+            <span class="text-[#EC4899]">🏆 상금 쟁탈전 & 테이블 번호로 즉시 주문!</span>
+            <span class="text-[#4ADE80]">💳 재민대리(카드보유) 상시 대기 중!</span>
+        </div>
+    </div>
+
+    <!-- 메인 앱 컨테이너 -->
+    <main class="w-full max-w-[500px] px-3.5 py-4 space-y-4 pb-28 relative z-10">
+
+
+
+        <!-- ===================================================================== -->
+        <!-- VIEW 1: 🏠 메인 초대장 허브 (HOME)                                     -->
+        <!-- ===================================================================== -->
+        <div id="view-home" class="view-section space-y-5">
+            <!-- 히어로 카드 -->
+            <section class="comic-panel rounded-3xl p-5 relative overflow-visible bg-[#FFFDF5]">
+                <!-- 관리자 페이지 이동 -->
+                <a href="/admin" class="admin-corner" aria-label="주인장" title="주인장"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l4.5 4L12 5l4.5 6L21 7l-2 11H5z"/></svg></a>
+
+                <!-- 배경음악 버튼 -->
+                <button onclick="togglePartyBGM()" id="bgm-btn" aria-label="배경음악" title="배경음악"
+                    class="bgm-corner comic-btn bg-[#06B6D4] rounded-full flex items-center justify-center gap-1">
+                <div id="eq-container" class="flex items-end gap-[2px] h-3">
+                    <span class="eq-bar"></span>
+                    <span class="eq-bar"></span>
+                    <span class="eq-bar"></span>
+                    <span class="eq-bar"></span>
+                </div>
+                <span class="bgm-note">♫</span>
+                <span id="bgm-label" class="hidden">BGM OFF</span>
+            </button>
+
+                <!-- 메인 타이틀 -->
+                <div class="text-center mt-1 mb-2">
+                    <p class="hero-date">2026.12.10 18:00</p>
+                    <h1 class="font-comic-title text-[28px] leading-tight text-[#111827]">
+                        <span class="block" style="color:#DB4A68">GOODBUY 2026</span>AI부 연말 회식에<br>초대합니다
+                    </h1>
+                </div>
+
+                
+
+                <!-- 이미지 + 카운트다운 겹침 -->
+                <div class="relative">
+                <!-- 커스텀 카툰 일러스트: AI 파티 로봇 DJ -->
+                <div class="my-3 bg-[#06B6D4] border-3 border-[#111827] rounded-2xl p-2 relative overflow-hidden shadow-[4px_4px_0px_#111827]">
+                    <svg class="w-full countdown-art h-52 block mx-auto" viewBox="0 -18 360 228" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g><path class="twinkle" style="animation-delay:0s" fill="#FACC15" d="M60 25Q60 38 73 38Q60 38 60 51Q60 38 47 38Q60 38 60 25Z"/><path class="twinkle" style="animation-delay:0.5s" fill="#DB4A68" d="M112 10Q112 18 120 18Q112 18 112 26Q112 18 104 18Q112 18 112 10Z"/><path class="twinkle" style="animation-delay:1.1s" fill="#EC4899" d="M40 91Q40 100 49 100Q40 100 40 109Q40 100 31 100Q40 100 40 91Z"/><path class="twinkle" style="animation-delay:0.8s" fill="#FACC15" d="M95 66Q95 72 101 72Q95 72 95 78Q95 72 89 72Q95 72 95 66Z"/><path class="twinkle" style="animation-delay:0.3s" fill="#FACC15" d="M255 10Q255 22 267 22Q255 22 255 34Q255 22 243 22Q255 22 255 10Z"/><path class="twinkle" style="animation-delay:1.3s" fill="#06B6D4" d="M305 44Q305 52 313 52Q305 52 305 60Q305 52 297 52Q305 52 305 44Z"/><path class="twinkle" style="animation-delay:0.6s" fill="#FACC15" d="M322 97Q322 108 333 108Q322 108 322 119Q322 108 311 108Q322 108 322 97Z"/><path class="twinkle" style="animation-delay:1.6s" fill="#DB4A68" d="M268 76Q268 82 274 82Q268 82 268 88Q268 82 262 82Q268 82 268 76Z"/><path class="twinkle" style="animation-delay:0.2s" fill="#06B6D4" d="M24 50Q24 55 29 55Q24 55 24 60Q24 55 19 55Q24 55 24 50Z"/><path class="twinkle" style="animation-delay:0.9s" fill="#EC4899" d="M340 22Q340 28 346 28Q340 28 340 34Q340 28 334 28Q340 28 340 22Z"/><path class="twinkle" style="animation-delay:1.4s" fill="#FACC15" d="M75 123Q75 130 82 130Q75 130 75 137Q75 130 68 130Q75 130 75 123Z"/><path class="twinkle" style="animation-delay:0.1s" fill="#EC4899" d="M290 128Q290 135 297 135Q290 135 290 142Q290 135 283 135Q290 135 290 128Z"/></g>
+                        <g opacity="0.35" stroke="#FFFFFF" stroke-width="3">
+                            <line x1="180" y1="110" x2="10" y2="10"/>
+                            <line x1="180" y1="110" x2="95" y2="0"/>
+                            <line x1="180" y1="110" x2="180" y2="0"/>
+                            <line x1="180" y1="110" x2="265" y2="0"/>
+                            <line x1="180" y1="110" x2="350" y2="10"/>
+                            <line x1="180" y1="110" x2="360" y2="110"/>
+                            <line x1="180" y1="110" x2="0" y2="110"/>
+                        </g>
+                        <g class="animate-mascot">
+                            <!-- 로봇 몸통 -->
+                            <rect x="132" y="132" width="96" height="65" rx="18" fill="#111827" stroke="#111827" stroke-width="4"/>
+                            <clipPath id="belly-clip"><rect x="136" y="136" width="88" height="57" rx="14"/></clipPath>
+                            <g clip-path="url(#belly-clip)">
+                                <text class="belly-text" x="180" y="171" text-anchor="middle" fill="#4ADE80" font-size="18">AI ❤️ FUN</text>
+                            </g>
+                            <!-- 왼팔 + 황금 트로피 -->
+                            <g class="arm arm-left">
+                            <path d="M132 146 Q 95 130, 86 100" stroke="#111827" stroke-width="12" stroke-linecap="round"/>
+                            <path d="M132 146 Q 95 130, 86 100" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+                            <g transform="translate(62, 48)">
+                                <!-- 손잡이 -->
+                                <path d="M10 12 C-4 10, -2 32, 15 31 M38 12 C52 10, 50 32, 33 31" stroke="#111827" stroke-width="8" stroke-linecap="round"/>
+                                <path d="M10 12 C-4 10, -2 32, 15 31 M38 12 C52 10, 50 32, 33 31" stroke="#EC4899" stroke-width="3" stroke-linecap="round"/>
+                                <!-- 컵 -->
+                                <path d="M9 7 H39 C39 27, 33 39, 24 39 C15 39, 9 27, 9 7 Z" fill="#EC4899" stroke="#111827" stroke-width="3" stroke-linejoin="round"/>
+                                <rect x="6" y="3" width="36" height="7" rx="3" fill="#F472B6" stroke="#111827" stroke-width="3"/>
+                                <!-- 별 -->
+                                <path d="M24 14 L26.2 19 L31.5 19.5 L27.5 23 L28.7 28.3 L24 25.5 L19.3 28.3 L20.5 23 L16.5 19.5 L21.8 19 Z" fill="#FFFFFF" style="fill:#fff"/>
+                                <!-- 기둥 & 받침 -->
+                                <path d="M20 39 H28 L30 49 H18 Z" fill="#EC4899" stroke="#111827" stroke-width="3" stroke-linejoin="round"/>
+                                <rect x="12" y="49" width="24" height="8" rx="2" fill="#BE185D" stroke="#111827" stroke-width="3"/>
+                            </g>
+                            </g>
+                            <!-- 오른팔 + 폭죽 -->
+                            <g class="arm arm-right">
+                            <path d="M228 146 Q 265 130, 276 104" stroke="#111827" stroke-width="12" stroke-linecap="round"/>
+                            <path d="M228 146 Q 265 130, 276 104" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+                            <g transform="translate(262, 70) rotate(18)">
+                                <polygon points="12,34 2,4 26,12" fill="#EC4899" stroke="#111827" stroke-width="3" stroke-linejoin="round"/>
+                                <line x1="18" y1="4" x2="26" y2="-6" stroke="#FACC15" stroke-width="3.5" stroke-linecap="round"/>
+                                <line x1="25" y1="10" x2="36" y2="5" stroke="#4ADE80" stroke-width="3.5" stroke-linecap="round"/>
+                            </g>
+                            </g>
+                            <!-- 헤드셋 & 머리 -->
+                            <rect x="114" y="72" width="14" height="32" rx="7" fill="#EC4899" stroke="#111827" stroke-width="3.5"/>
+                            <rect x="232" y="72" width="14" height="32" rx="7" fill="#EC4899" stroke="#111827" stroke-width="3.5"/>
+                            <rect x="126" y="50" width="108" height="76" rx="24" fill="#FFFFFF" stroke="#111827" stroke-width="4"/>
+                            <!-- 고깔모자 -->
+                            <polygon points="180,6 154,50 206,50" fill="#EC4899" stroke="#111827" stroke-width="3.5" stroke-linejoin="round"/>
+                            <circle cx="180" cy="6" r="7" fill="#FACC15" stroke="#111827" stroke-width="3"/>
+                            <!-- 선글라스 & 미소 -->
+                            <rect class="glasses" x="136" y="72" width="40" height="21" rx="5" fill="#111827"/>
+                            <rect class="glasses" x="184" y="72" width="40" height="21" rx="5" fill="#111827"/>
+                            <line class="glasses" x1="176" y1="80" x2="184" y2="80" stroke="#111827" stroke-width="4"/>
+                            <clipPath id="lens-clip"><rect x="136" y="72" width="40" height="21" rx="5"/><rect x="184" y="72" width="40" height="21" rx="5"/></clipPath>
+                            <g clip-path="url(#lens-clip)">
+                                <path class="glint" d="M122 96 L136 68 H148 L134 96 Z M139 96 L153 68 H157 L143 96 Z" style="fill:#fff"/>
+                            </g>
+                            <path class="glint-star" d="M219 66Q219 76 229 76Q219 76 219 86Q219 76 209 76Q219 76 219 66Z" style="fill:#fff"/>
+                            <path d="M164 101 Q 180 118, 196 101 Z" fill="#EC4899" stroke="#111827" stroke-width="3"/>
+                        </g>
+                    </svg>
+                </div>
+                <!-- 실시간 카운트다운 -->
+                <div class="countdown-overlay">
+                    
+                    <div class="grid grid-cols-4 gap-2 text-center">
+                        <div class="comic-card-sm bg-[#EC4899] text-white rounded-xl py-1.5">
+                            <div id="cd-days" class="font-comic-title text-xl sm:text-2xl leading-none">02</div>
+                            <div class="text-[10px] font-black mt-0.5 text-[#FACC15]">DAYS</div>
+                        </div>
+                        <div class="comic-card-sm bg-[#06B6D4] text-[#111827] rounded-xl py-1.5">
+                            <div id="cd-hours" class="font-comic-title text-xl sm:text-2xl leading-none">00</div>
+                            <div class="text-[10px] font-black mt-0.5">HOURS</div>
+                        </div>
+                        <div class="comic-card-sm bg-[#FACC15] text-[#111827] rounded-xl py-1.5">
+                            <div id="cd-mins" class="font-comic-title text-xl sm:text-2xl leading-none">00</div>
+                            <div class="text-[10px] font-black mt-0.5">MINS</div>
+                        </div>
+                        <div class="comic-card-sm bg-[#4ADE80] text-[#111827] rounded-xl py-1.5">
+                            <div id="cd-secs" class="font-comic-title text-xl sm:text-2xl leading-none">00</div>
+                            <div class="text-[10px] font-black mt-0.5">SECS</div>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap items-center justify-center gap-1 mt-2">
+                        <span class="font-comic-cute text-xs sm:text-sm text-[#111827]">파티 시작까지 카운트다운!</span>
+                        <span id="countdown-status" class="comic-card-sm bg-[#FACC15] text-[#111827] px-2 py-0.5 rounded-full text-[11px] font-black">
+                            D-2 두근두근!
+                        </span>
+                    </div>
+                </div>
+                </div>
+
+                <!-- 초대장 인사말 말풍선 -->
+                <div class="speech-bubble rounded-2xl p-4 mt-4 text-sm leading-relaxed font-bold text-[#111827]">
+                    <div class="grid grid-cols-1 gap-1 text-xs sm:text-[13px]">
+                        <div><span class="font-black">일시:</span> 12월 10일(목) 18:00</div>
+                        <div><span class="font-black">장소:</span> AZIT 스튜디오 <button type="button" onclick="switchTab('location')" class="way-btn">오시는 길</button></div>
+                        <div><span class="font-black">이벤트:</span> 게임 & 상금</div>
+                    </div>
+                </div>
+
+                
+
+                
+            </section>
+
+            <!-- 메인 허브 퀵 런처 (원하는 메뉴로 바로 이동) -->
+            <section class="space-y-3">
+
+                <!-- 허브 카드 1: 파티 메뉴판 & 테이블 QR 주문 (핵심) -->
+            <div class="grid grid-cols-1 gap-2.5">
+                <button onclick="switchTab('menu')"
+                        class="comic-btn w-full text-left rounded-3xl p-4 bg-[#EF4444] text-white relative overflow-hidden flex items-center justify-between gap-3">
+                    <div class="space-y-1">
+                        <span class="inline-block bg-[#FACC15] text-[#111827] border-2 border-[#111827] px-2.5 py-0.5 rounded-full text-[11px] font-black">
+                            🪑 테이블 번호만 누르면 주문!
+                        </span>
+                        <h3 class="font-comic-title text-xl sm:text-2xl text-white drop-shadow-[2px_2px_0px_#111827]">
+                            🍗 연구소 아지트 파티 메뉴판
+                        </h3>
+                        <p class="text-xs font-bold text-[#FEF08A]">
+                            치킨·족발·보쌈·삼겹살·오리·떡볶이 + 재민대리 즉시 주문!
+                        </p>
+                    </div>
+                    <div class="w-12 h-12 rounded-2xl bg-white text-[#111827] border-3 border-[#111827] flex items-center justify-center shrink-0 font-black text-xl">
+                        →
+                    </div>
+                </button>
+
+            </div>
+
+            
+            <button onclick="switchTab('game')" class="comic-btn w-full text-left rounded-3xl p-4 bg-white flex items-center justify-between gap-3">
+                    <span>
+                        <span class="block font-comic-title text-lg text-[#111827]">🎮 게임 참여하기</span>
+                        <span class="block text-xs font-bold text-slate-500 mt-0.5">이름을 적고 상금 게임에 신청하세요</span>
+                    </span>
+                    <span class="font-black text-lg">→</span>
+                </button>
+            </div>
+
+            <!-- ===================================================================== -->
+            <!-- VIEW 2: 🍗 연구소 아지트 파티 메뉴판 & 테이블 QR 주문 (MENU)           -->
+            <!-- ===================================================================== -->
+            <div id="view-menu" class="view-section hidden space-y-4">
+                <!-- 메뉴판 상단 헤더 & 테이블 선택 바 -->
+                <section class="menu-poster-bg comic-panel rounded-3xl p-4 text-white space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="comic-card-sm bg-[#111827] text-[#FACC15] px-2.5 py-1 rounded-lg font-comic-cute text-xs">
+                            INFOMAX PARTY MENU
+                        </span>
+                    </div>
+
+                    <div class="text-center">
+                        <h2 class="font-comic-title text-2xl sm:text-3xl text-[#FACC15] drop-shadow-[2.5px_2.5px_0px_#111827]">
+                            연구소 아지트 파티 메뉴판
+                        </h2>
+                        <p class="text-xs font-black text-white mt-0.5">
+                            ★ 초특급 라인업 대공개! 💥 폭풍흡입 보장!
+                        </p>
+                    </div>
+
+                    <!-- 테이블 번호 선택 -->
+                    <div id="table-picker" class="bg-white text-[#111827] rounded-2xl p-3 space-y-2">
+                        <div class="text-sm font-black">🪑 내 테이블 번호를 눌러주세요</div>
+                        <div class="grid grid-cols-5 gap-2">
+                            <button type="button" data-table="1" onclick="selectTable(1)" class="table-btn">1</button>
+                            <button type="button" data-table="2" onclick="selectTable(2)" class="table-btn">2</button>
+                            <button type="button" data-table="3" onclick="selectTable(3)" class="table-btn">3</button>
+                            <button type="button" data-table="4" onclick="selectTable(4)" class="table-btn">4</button>
+                            <button type="button" data-table="5" onclick="selectTable(5)" class="table-btn">5</button>
+                        </div>
+                    </div>
+
+                    <!-- 6대 메뉴 그리드 -->
+                    <div id="menu-grid" class="grid grid-cols-2 gap-2.5">
+                        <!-- JavaScript renderMenuGrid()로 렌더링 -->
+                    </div>
+
+                    <!-- 재민대리(카드보유) 즉시 주문 특보 배너 -->
+                    <div class="comic-card-sm bg-[#FACC15] text-[#111827] rounded-2xl p-3 text-center space-y-1">
+                        <div class="font-comic-title text-base sm:text-lg text-[#DC2626]">
+                            🚨 !! 음식이 부족할 시 !!
+                        </div>
+                        <p class="font-comic-cute text-xs sm:text-sm leading-snug">
+                            <span class="bg-[#111827] text-[#FACC15] px-2 py-0.5 rounded-md">재민대리 (카드보유)</span>에게 요청해주세요! → 즉시 주문 가능 ←
+                        </p>
+                    </div>
+                </section>
+
+                <!-- 테이블 장바구니 & 주문 전송 카드 -->
+                <section class="comic-panel rounded-3xl p-4 bg-[#FFFDF5] space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-comic-title text-lg text-[#111827] flex items-center gap-1.5">
+                            <span>🛒</span>
+                            <span>테이블 주문서</span>
+                            <span id="cart-table-badge" class="bg-[#06B6D4] text-[#111827] border-2 border-[#111827] px-2 py-0.5 rounded-full text-xs">테이블 미선택</span>
+                        </h3>
+                        <button onclick="clearCart()" class="text-xs font-black text-slate-500 underline">
+                            비우기
+                        </button>
+                    </div>
+
+                    <div id="cart-items-container" class="space-y-2">
+                        <!-- JavaScript renderCart()로 렌더링 -->
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2">
+                        
+                        
+                    </div>
+
+                    <button onclick="submitTableOrder()"
+                            class="comic-btn w-full py-3 px-4 rounded-2xl bg-[#EF4444] text-white font-comic-cute text-base flex items-center justify-center gap-2">
+                        <span>💳</span>
+                        <span>재민대리(카드보유)에게 주문 전송하기</span>
+                    </button>
+                </section>
+
+                <!-- 실시간 테이블 주문 접수 현황판 -->
+                <section class="comic-panel rounded-3xl p-4 bg-white space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-comic-title text-lg text-[#111827]">
+                            📋 실시간 테이블 주문 현황
+                        </h3>
+                        <span id="order-count-badge" class="comic-card-sm bg-[#FACC15] text-[#111827] px-2.5 py-0.5 rounded-full text-xs font-black">
+                            0건 접수
+                        </span>
+                    </div>
+                    <div id="live-orders-container" class="space-y-2">
+                        <!-- JavaScript renderLiveOrders()로 렌더링 -->
+                    </div>
+                </section>
+            </div>
+
+            <!-- ===================================================================== -->
+            <!-- VIEW 3: 🏆 상금 게임 & 럭키 슬롯 (GAME)                               -->
+            <!-- ===================================================================== -->
+            <div id="view-game" class="view-section hidden space-y-4">
+                <section class="comic-panel rounded-3xl p-5 bg-white space-y-3">
+                    <h2 class="font-comic-title text-xl text-[#111827]">🎮 게임 참여하기</h2>
+                    <p class="text-xs font-bold text-slate-500">신청 문구가 복사됩니다. 진행자에게 붙여넣어 보내주세요.</p>
+                    <input id="game-name" type="text" maxlength="20" placeholder="이름" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm">
+                    <input id="game-team" type="text" maxlength="20" placeholder="팀명" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm">
+                    <button onclick="joinGame()" class="comic-btn w-full py-2.5 rounded-2xl bg-[#EC4899] text-white font-black text-sm">참여 신청하기</button>
+                    <p id="game-join-status" class="hidden text-xs font-bold text-slate-700"></p>
+                </section>
+
+                <section class="comic-panel rounded-3xl p-5 bg-[#FFFDF5] space-y-4">
+                    <div class="flex items-center justify-between">
+                        <span class="comic-card-sm bg-[#EC4899] text-white px-3 py-1 rounded-full font-comic-cute text-xs">
+                            🎮 PRIZE EVENT
+                        </span>
+                        <span class="font-comic-title text-sm text-[#111827]">🏆 상금 쟁탈전!</span>
+                    </div>
+
+                    <h2 class="font-comic-title text-2xl text-[#111827]">
+                        식사와 함께 즐길 게임 &<br>
+                        <span class="text-[#EC4899]">두둑한 상금</span>을 노려라!
+                    </h2>
+                    <p class="text-xs sm:text-sm font-bold text-slate-700 leading-relaxed">
+                        평소 인사만 나눴던 다른 팀 분들과 한 팀이 되어 즐기는 현장 미니게임과 레크리에이션이 준비되어 있습니다. 행운의 주인공이 되어 상금을 가져가세요!
+                    </p>
+
+                    <!-- 아케이드 럭키 슬롯 머신 -->
+                    <div class="comic-card-sm bg-[#111827] text-white rounded-3xl p-4 space-y-3 text-center">
+                        <div class="font-comic-cute text-sm text-[#FACC15]">
+                            🎰 오늘 나의 회식 포지션 럭키 슬롯
+                        </div>
+                        <div id="slot-machine-box" class="grid grid-cols-3 gap-2 bg-[#1F2937] border-2 border-[#FACC15] rounded-2xl p-3">
+                            <div id="reel-1" class="bg-white text-[#111827] rounded-xl py-3 text-3xl font-black">🏆</div>
+                            <div id="reel-2" class="bg-white text-[#111827] rounded-xl py-3 text-3xl font-black">🔥</div>
+                            <div id="reel-3" class="bg-white text-[#111827] rounded-xl py-3 text-3xl font-black">🍗</div>
+                        </div>
+                        <div>
+                            <div id="slot-title" class="font-comic-title text-lg text-[#4ADE80]">슬롯을 돌려 포지션을 확인하세요!</div>
+                            <p id="slot-desc" class="text-xs text-slate-300 mt-0.5">상금 캐리부터 먹방 요정까지 오늘의 운세를 뽑아보세요.</p>
+                        </div>
+                        <button onclick="spinPartySlot()"
+                                class="comic-btn w-full py-2.5 px-4 rounded-2xl bg-[#FACC15] text-[#111827] font-comic-cute text-base">
+                            🎲 럭키 슬롯 돌리기!
+                        </button>
+                    </div>
+                </section>
+            </div>
+
+            <!-- ===================================================================== -->
+            <!-- VIEW 4: 🗺️ AZIT 스튜디오 오시는 길 & 참석 회신 (LOCATION & RSVP)      -->
+            <!-- ===================================================================== -->
+            <div id="view-location" class="view-section hidden space-y-4">
+                <!-- AZIT 스튜디오 위치 카드 -->
+                <section class="comic-panel rounded-3xl p-5 bg-[#FFFDF5] space-y-3.5">
+                    <div class="flex items-center justify-between">
+                        <span class="comic-card-sm bg-[#06B6D4] text-[#111827] px-3 py-1 rounded-full font-comic-cute text-xs">
+                            📍 VENUE & MAP
+                        </span>
+                        <span class="text-xs font-black text-slate-500">12월 10일(목) 저녁</span>
+                    </div>
+
+                    <h2 class="font-comic-title text-2xl text-[#111827]">
+                        AZIT 스튜디오로 모이세요! 🚩
+                    </h2>
+
+                    <!-- 카툰 미니맵 박스 -->
+                    <div class="comic-card-sm bg-[#DCFCE7] rounded-2xl p-4 relative overflow-hidden space-y-2">
+                        <div class="flex items-center justify-between text-xs font-black text-[#111827]">
+                            <span>🗺️ AZIT 스튜디오 위치 안내</span>
+                            <span class="bg-white border-2 border-[#111827] px-2 py-0.5 rounded-full">네이버 지도 연동</span>
+                        </div>
+                        <svg viewBox="0 0 320 110" class="w-full h-24 rounded-xl bg-[#FEF9C3] border-2 border-[#111827]">
+                            <path d="M15 88 Q 95 25, 165 65 T 302 32" stroke="#FFFFFF" stroke-width="14" fill="none" stroke-linecap="round"/>
+                            <path d="M15 88 Q 95 25, 165 65 T 302 32" stroke="#111827" stroke-width="3" stroke-dasharray="6 5" fill="none"/>
+                            <circle cx="220" cy="48" r="10" fill="#EF4444" stroke="#111827" stroke-width="2.5"/>
+                            <text x="220" y="52" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="900">★</text>
+                            <rect x="155" y="14" width="132" height="22" rx="8" fill="#111827"/>
+                            <text x="221" y="29" text-anchor="middle" fill="#FACC15" font-size="11" font-weight="900">AZIT 스튜디오 도착!</text>
+                        </svg>
+                        <div class="grid grid-cols-2 gap-2 pt-1">
+                            <a href="https://naver.me/Ixsg4sbd" target="_blank" rel="noopener noreferrer"
+                               class="comic-btn py-2.5 px-3 rounded-xl bg-[#4ADE80] text-[#111827] font-comic-cute text-xs sm:text-sm flex items-center justify-center gap-1.5 text-center">
+                                <span>🗺️</span>
+                                <span>네이버 지도 열기</span>
+                            </a>
+                            <button onclick="copyText('https://naver.me/Ixsg4sbd', '📍 네이버 지도 링크가 복사되었습니다!')"
+                                    class="comic-btn py-2.5 px-3 rounded-xl bg-white text-[#111827] font-comic-cute text-xs sm:text-sm flex items-center justify-center gap-1.5">
+                                <span>📋</span>
+                                <span>지도 링크 복사</span>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 초스피드 참석 회신(RSVP) 생성기 -->
+                <section class="comic-panel rounded-3xl p-5 bg-[#FFFDF5] space-y-3.5">
+                    <h3 class="font-comic-title text-xl text-[#111827]">
+                        💌 참석 회신(RSVP) 문구 만들기
+                    </h3>
+
+                    <input type="text" id="guest-name" oninput="updateRsvpPreview()" placeholder="이름 / 팀명 입력 (예: AI팀 홍길동)"
+                           class="w-full bg-white border-2 border-[#111827] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-bold text-[#111827] placeholder-slate-400">
+
+                    <div class="grid grid-cols-2 gap-2">
+                        <button id="btn-attend-yes" onclick="selectAttend('무조건 참석합니다! 🎉')"
+                                class="comic-btn py-2.5 px-3 rounded-xl font-comic-cute text-sm bg-[#EC4899] text-white">
+                            🎉 무조건 참석!
+                        </button>
+                        <button id="btn-attend-late" onclick="selectAttend('저녁에 합류할게요! 🏃')"
+                                class="comic-btn py-2.5 px-3 rounded-xl font-comic-cute text-sm bg-white text-[#111827]">
+                            🏃 저녁 합류!
+                        </button>
+                    </div>
+
+                    <div class="flex flex-wrap gap-1.5">
+                        <button type="button" onclick="selectMood(this, '🔥텐션만렙')" class="mood-chip comic-btn px-3 py-1.5 rounded-full text-xs font-black bg-[#FACC15] text-[#111827]">
+                            🔥텐션만렙
+                        </button>
+                        <button type="button" onclick="selectMood(this, '🏆상금사냥꾼')" class="mood-chip comic-btn px-3 py-1.5 rounded-full text-xs font-black bg-white text-[#111827]">
+                            🏆상금사냥꾼
+                        </button>
+                        <button type="button" onclick="selectMood(this, '🍗먹방준비완료')" class="mood-chip comic-btn px-3 py-1.5 rounded-full text-xs font-black bg-white text-[#111827]">
+                            🍗먹방준비완료
+                        </button>
+                        <button type="button" onclick="selectMood(this, '🤝타팀친화력왕')" class="mood-chip comic-btn px-3 py-1.5 rounded-full text-xs font-black bg-white text-[#111827]">
+                            🤝타팀친화력왕
+                        </button>
+                    </div>
+
+                    <div id="rsvp-preview" class="bg-[#FEF9C3] border-2 border-[#111827] rounded-2xl p-3 text-xs font-bold text-[#111827] leading-relaxed">
+                        [AI부 연말 파티 RSVP] 무조건 참석합니다! 🎉 | 배지: 🔥텐션만렙 (12/10 AZIT 스튜디오에서 봬요!)
+                    </div>
+
+                    <button onclick="copyRsvp()"
+                            class="comic-btn w-full py-3 px-4 rounded-2xl bg-[#FACC15] text-[#111827] font-comic-cute text-base">
+                        📋 회신 문구 복사하고 폭죽 터뜨리기!
+                    </button>
+                </section>
+            </div>
+
+        </main>
+
+<!-- 주문 확정 화면 -->
+        <div id="order-confirm" role="alertdialog" aria-modal="true" aria-labelledby="order-confirm-title" hidden>
+            <div class="box">
+                <div class="mark" aria-hidden="true"></div>
+                <h2 id="order-confirm-title"></h2>
+                <p class="tno"></p>
+                <p class="items"></p>
+                <p class="help"></p>
+                <button type="button" onclick="document.getElementById('order-confirm').hidden = true">확인</button>
+            </div>
+        </div>
+
+        <!-- 담은 메뉴 하단 고정 바 -->
+        <div id="cart-bar" aria-live="polite">
+            <p id="cart-bar-guide"></p>
+            <div id="cart-bar-tables"><button type="button" data-table="1" onclick="selectTable(1)" class="table-btn">1</button><button type="button" data-table="2" onclick="selectTable(2)" class="table-btn">2</button><button type="button" data-table="3" onclick="selectTable(3)" class="table-btn">3</button><button type="button" data-table="4" onclick="selectTable(4)" class="table-btn">4</button><button type="button" data-table="5" onclick="selectTable(5)" class="table-btn">5</button></div>
+            <div id="cart-bar-items"></div>
+            <div id="cart-bar-extra"><input type="text" id="order-nickname" placeholder="주문자 이름 (필수)"
+                               class="bg-white border-2 border-[#111827] rounded-xl px-3 py-2 text-xs font-bold text-[#111827] placeholder-slate-400"><input type="text" id="order-note" placeholder="요청사항 (선택)"
+                               class="bg-white border-2 border-[#111827] rounded-xl px-3 py-2 text-xs font-bold text-[#111827] placeholder-slate-400"></div>
+            <button type="button" id="cart-bar-order" onclick="submitTableOrder()"></button>
+        </div>
+
+        <!-- 하단 고정 탭 내비게이션 바 (4개 메뉴 전환) -->
+        <nav class="no-print fixed bottom-0 left-0 right-0 z-30 bg-[#FFFDF5] border-t-4 border-[#111827] px-2 py-2">
+            <div class="max-w-[500px] mx-auto grid grid-cols-4 gap-1.5">
+                <button id="nav-home" onclick="switchTab('home')"
+                        class="nav-tab-btn py-2 px-1 rounded-xl border-2 border-[#111827] bg-[#FACC15] text-[#111827] font-comic-cute text-xs flex flex-col items-center justify-center gap-0.5 shadow-[2px_2px_0px_#111827]">
+                    <i data-lucide="house"></i>
+                    <span>초대장 홈</span>
+                </button>
+                <button id="nav-menu" onclick="switchTab('menu')"
+                        class="nav-tab-btn py-2 px-1 rounded-xl border-2 border-[#111827] bg-white text-[#111827] font-comic-cute text-xs flex flex-col items-center justify-center gap-0.5 shadow-[2px_2px_0px_#111827]">
+                    <i data-lucide="utensils"></i>
+                    <span>메뉴 주문</span>
+                </button>
+                <button id="nav-game" onclick="switchTab('game')"
+                        class="nav-tab-btn py-2 px-1 rounded-xl border-2 border-[#111827] bg-white text-[#111827] font-comic-cute text-xs flex flex-col items-center justify-center gap-0.5 shadow-[2px_2px_0px_#111827]">
+                    <i data-lucide="gamepad-2"></i>
+                    <span>게임 참여</span>
+                </button>
+                <button id="nav-location" onclick="switchTab('location')"
+                        class="nav-tab-btn py-2 px-1 rounded-xl border-2 border-[#111827] bg-white text-[#111827] font-comic-cute text-xs flex flex-col items-center justify-center gap-0.5 shadow-[2px_2px_0px_#111827]">
+                    <i data-lucide="map-pin"></i>
+                    <span>지도·회신</span>
+                </button>
+            </div>
+        </nav>
+
+        
+
+    <!-- 토스트 알림 박스 -->
+    <div id="toast" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 bg-[#111827] text-[#FACC15] border-3 border-[#FACC15] px-4 py-2.5 rounded-2xl shadow-[4px_4px_0px_#EC4899] font-comic-cute text-xs sm:text-sm flex items-center gap-2 opacity-0 pointer-events-none transition-all duration-300 translate-y-3 whitespace-nowrap">
+        <span id="toast-msg">알림</span>
+    </div>
+
+    <!-- Firebase Firestore 실시간 주문 동기화 + 앱 로직 -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, addDoc, updateDoc, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // =========================================================================
+        // 1. 메뉴 데이터 & 상태 관리
+        // =========================================================================
+        const PARTY_MENUS = [
+            {
+                id: 'chicken',
+                num: 1,
+                tagline: '바삭함의 끝판왕!',
+                name: '치킨',
+                bgGrad: 'from-[#FFEDD5] to-[#FB923C]',
+                svg: `<svg viewBox="0 0 120 90" class="w-24 h-20 mx-auto">
+                        <ellipse cx="60" cy="70" rx="46" ry="12" fill="#FFFFFF" stroke="#111827" stroke-width="3"/>
+                        <path d="M22 45 Q15 30 28 24 Q25 35 34 32" fill="#EF4444" stroke="#111827" stroke-width="2"/>
+                        <path d="M98 45 Q105 30 92 24 Q95 35 86 32" fill="#F97316" stroke="#111827" stroke-width="2"/>
+                        <g stroke="#111827" stroke-width="2.8" stroke-linejoin="round">
+                            <path d="M35 55 C28 45, 38 30, 52 34 C62 37, 64 50, 54 58 Z" fill="#F59E0B"/>
+                            <path d="M54 54 L66 62 C69 64, 66 68, 62 66 L50 58 Z" fill="#FEF3C7"/>
+                            <path d="M55 52 C50 38, 64 25, 78 32 C88 38, 84 53, 72 58 Z" fill="#D97706"/>
+                            <path d="M74 52 L88 58 C91 60, 88 65, 84 63 L70 57 Z" fill="#FEF3C7"/>
+                            <path d="M44 63 C38 52, 50 42, 63 46 C73 49, 72 62, 60 66 Z" fill="#FBBF24"/>
+                        </g>
+                      </svg>`
+            },
+            {
+                id: 'jokbal',
+                num: 2,
+                tagline: '쫄깃함 폭발!',
+                name: '족발',
+                bgGrad: 'from-[#FEF9C3] to-[#FACC15]',
+                svg: `<svg viewBox="0 0 120 90" class="w-24 h-20 mx-auto">
+                        <ellipse cx="60" cy="70" rx="46" ry="12" fill="#FFFFFF" stroke="#111827" stroke-width="3"/>
+                        <path d="M72 45 C82 32, 98 38, 92 54 Z" fill="#22C55E" stroke="#111827" stroke-width="2.5"/>
+                        <g stroke="#111827" stroke-width="2.5">
+                            <ellipse cx="42" cy="54" rx="14" ry="10" fill="#92400E"/>
+                            <ellipse cx="42" cy="54" rx="9" ry="6" fill="#FDBA74"/>
+                            <ellipse cx="55" cy="57" rx="15" ry="10" fill="#78350F"/>
+                            <ellipse cx="55" cy="57" rx="10" ry="6" fill="#FED7AA"/>
+                            <ellipse cx="69" cy="60" rx="15" ry="10" fill="#92400E"/>
+                            <ellipse cx="69" cy="60" rx="10" ry="6" fill="#FDBA74"/>
+                        </g>
+                      </svg>`
+            },
+            {
+                id: 'bossam',
+                num: 3,
+                tagline: '입안 가득 살살 녹는',
+                name: '보쌈',
+                bgGrad: 'from-[#DBEAFE] to-[#60A5FA]',
+                svg: `<svg viewBox="0 0 120 90" class="w-24 h-20 mx-auto">
+                        <ellipse cx="60" cy="70" rx="46" ry="12" fill="#FFFFFF" stroke="#111827" stroke-width="3"/>
+                        <ellipse cx="62" cy="40" rx="18" ry="12" fill="#FEF08A" stroke="#111827" stroke-width="2.5"/>
+                        <path d="M26 58 C24 44, 42 42, 46 56 C48 63, 30 65, 26 58 Z" fill="#EF4444" stroke="#111827" stroke-width="2.5"/>
+                        <g stroke="#111827" stroke-width="2.3">
+                            <rect x="48" y="48" width="12" height="18" rx="3" fill="#FBCFE8"/>
+                            <rect x="61" y="50" width="12" height="18" rx="3" fill="#F9A8D4"/>
+                            <rect x="74" y="52" width="12" height="18" rx="3" fill="#FBCFE8"/>
+                        </g>
+                      </svg>`
+            },
+            {
+                id: 'samgyeopsal',
+                num: 4,
+                tagline: '지글지글 육즙 가득',
+                name: '삼겹살',
+                bgGrad: 'from-[#DCFCE7] to-[#4ADE80]',
+                svg: `<svg viewBox="0 0 120 90" class="w-24 h-20 mx-auto">
+                        <ellipse cx="60" cy="64" rx="45" ry="16" fill="#1F2937" stroke="#111827" stroke-width="3"/>
+                        <path d="M42 32 Q38 24 44 18 M60 28 Q56 20 62 14 M78 32 Q74 24 80 18" stroke="#9CA3AF" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+                        <g stroke="#111827" stroke-width="2.3">
+                            <rect x="30" y="46" width="34" height="10" rx="4" fill="#F97316"/>
+                            <rect x="34" y="58" width="34" height="10" rx="4" fill="#FB923C"/>
+                            <circle cx="78" cy="58" r="4.5" fill="#FEF08A"/>
+                            <circle cx="86" cy="63" r="4.5" fill="#FDE047"/>
+                        </g>
+                      </svg>`
+            },
+            {
+                id: 'duck',
+                num: 5,
+                tagline: '훈제향 작렬!',
+                name: '훈제오리삼겹',
+                bgGrad: 'from-[#FCE7F3] to-[#F472B6]',
+                svg: `<svg viewBox="0 0 120 90" class="w-24 h-20 mx-auto">
+                        <ellipse cx="60" cy="66" rx="45" ry="15" fill="#1F2937" stroke="#111827" stroke-width="3"/>
+                        <g stroke="#111827" stroke-width="2.2">
+                            <ellipse cx="36" cy="58" rx="9" ry="13" transform="rotate(-30 36 58)" fill="#E11D48"/>
+                            <ellipse cx="48" cy="54" rx="9" ry="14" transform="rotate(-15 48 54)" fill="#F43F5E"/>
+                            <ellipse cx="60" cy="53" rx="9" ry="14" fill="#E11D48"/>
+                            <ellipse cx="72" cy="54" rx="9" ry="14" transform="rotate(15 72 54)" fill="#F43F5E"/>
+                            <ellipse cx="84" cy="58" rx="9" ry="13" transform="rotate(30 84 58)" fill="#E11D48"/>
+                        </g>
+                      </svg>`
+            },
+            {
+                id: 'tteokbokki',
+                num: 6,
+                tagline: '매콤달콤 중독성 최고',
+                name: '떡볶이',
+                bgGrad: 'from-[#FEE2E2] to-[#F87171]',
+                svg: `<svg viewBox="0 0 120 90" class="w-24 h-20 mx-auto">
+                        <path d="M95 56 L114 48" stroke="#111827" stroke-width="6" stroke-linecap="round"/>
+                        <ellipse cx="56" cy="60" rx="40" ry="18" fill="#1F2937" stroke="#111827" stroke-width="3"/>
+                        <ellipse cx="56" cy="59" rx="34" ry="13" fill="#DC2626"/>
+                        <g stroke="#111827" stroke-width="2">
+                            <rect x="32" y="52" width="18" height="7" rx="3.5" transform="rotate(-15 32 52)" fill="#F97316"/>
+                            <rect x="52" y="49" width="18" height="7" rx="3.5" transform="rotate(12 52 49)" fill="#FB923C"/>
+                            <rect x="64" y="57" width="18" height="7" rx="3.5" transform="rotate(-10 64 57)" fill="#F97316"/>
+                            <circle cx="55" cy="55" r="3" fill="#22C55E"/>
+                        </g>
+                      </svg>`
+            }
+        ];
+
+        let currentTable = null; // 선택 전
+        let cart = {}; // { menuId: quantity }
+        let liveOrders = [];
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'ai-party-2026';
+
+        // =========================================================================
+        // 2. Firebase Firestore 초기화 (실시간 주문 현황판 연동)
+        // =========================================================================
+        async function initFirestoreOrders() {
+            try {
+                if (typeof __firebase_config === 'undefined') {
+                    renderLiveOrders();
+                    return;
+                }
+                const firebaseConfig = JSON.parse(__firebase_config);
+                const app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+                currentUser = auth.currentUser;
+                if (!currentUser) return;
+
+                const ordersRef = collection(db, 'artifacts', appId, 'public', 'data', 'table_orders');
+                onSnapshot(ordersRef, (snapshot) => {
+                    const list = [];
+                    snapshot.forEach((docSnap) => {
+                        list.push({ id: docSnap.id, ...docSnap.data() });
+                    });
+                    // 최신순 정렬 (메모리 내 정렬)
+                    list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                    liveOrders = list;
+                    renderLiveOrders();
+                }, (err) => {
+                    console.error('Firestore 실시간 구독 오류:', err);
+                });
+            } catch (e) {
+                console.warn('로컬 모드로 동작합니다:', e);
+                renderLiveOrders();
+            }
+        }
+
+        window.selectTable = function(num) {
+            currentTable = num;
+            document.querySelectorAll('.table-btn').forEach(btn => {
+                btn.setAttribute('aria-pressed', String(Number(btn.dataset.table) === num));
+            });
+            document.getElementById('cart-table-badge').textContent = `${num}번 테이블`;
+            renderCartBar();
+        };
+
+        // 탭 전환 함수 (초대장 홈 / QR 메뉴판 / 상금 게임 / 지도·회신)
+        window.switchTab = function(tabName) {
+            document.body.dataset.tab = tabName;
+            const views = ['home', 'menu', 'game', 'location'];
+            views.forEach(name => {
+                const viewEl = document.getElementById(`view-${name}`);
+                const navEl = document.getElementById(`nav-${name}`);
+                if (viewEl) {
+                    if (name === tabName) viewEl.classList.remove('hidden');
+                    else viewEl.classList.add('hidden');
+                }
+                if (navEl) {
+                    if (name === tabName) {
+                        navEl.classList.remove('bg-white');
+                        navEl.classList.add('bg-[#FACC15]');
+                    } else {
+                        navEl.classList.remove('bg-[#FACC15]');
+                        navEl.classList.add('bg-white');
+                    }
+                }
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            renderLucideIconsSafe();
+        };
+
+        function renderMenuGrid() {
+            const gridEl = document.getElementById('menu-grid');
+            if (!gridEl) return;
+
+            gridEl.innerHTML = PARTY_MENUS.map(item => {
+                const qty = cart[item.id] || 0;
+                return `
+                    <div class="comic-card-sm bg-[#FFFDF5] text-[#111827] rounded-2xl p-2.5 flex flex-col justify-between space-y-2 ${qty > 0 ? 'ring-4 ring-[#FACC15]' : ''}">
+                        <div>
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="w-6 h-6 rounded-full bg-[#DC2626] text-[#FACC15] border-2 border-[#111827] font-comic-title text-xs flex items-center justify-center">
+                                    ${item.num}
+                                </span>
+                                <span class="text-[10px] font-black text-[#DC2626] bg-[#FEF08A] border border-[#111827] px-1.5 py-0.5 rounded-md truncate max-w-[95px]">
+                                    ${item.tagline}
+                                </span>
+                            </div>
+                            <div class="bg-gradient-to-br ${item.bgGrad} border-2 border-[#111827] rounded-xl py-1.5">
+                                ${item.svg}
+                            </div>
+                            <div class="font-comic-title text-base text-center text-[#111827] mt-1.5">
+                                ${item.name}
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between gap-1 pt-1 border-t-2 border-dashed border-slate-200">
+                            <button type="button" onclick="updateCart('${item.id}', -1)"
+                                    class="comic-btn w-8 h-8 rounded-lg bg-slate-200 text-[#111827] font-black text-base flex items-center justify-center">
+                                -
+                            </button>
+                            <span class="font-comic-title text-base text-[#111827] min-w-[24px] text-center">
+                                ${qty}
+                            </span>
+                            <button type="button" onclick="updateCart('${item.id}', 1)"
+                                    class="comic-btn w-8 h-8 rounded-lg bg-[#FACC15] text-[#111827] font-black text-base flex items-center justify-center">
+                                +
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        window.updateCart = function(menuId, delta) {
+            const currentQty = cart[menuId] || 0;
+            const nextQty = Math.max(0, currentQty + delta);
+            if (nextQty === 0) {
+                delete cart[menuId];
+            } else {
+                cart[menuId] = nextQty;
+            }
+            renderMenuGrid();
+            renderCart();
+        };
+
+        window.clearCart = function() {
+            cart = {};
+            renderMenuGrid();
+            renderCart();
+            showToast('🛒 장바구니를 비웠습니다.');
+        };
+
+        let justOrdered = ''; // 방금 보낸 주문 안내
+        function renderCartBar() {
+            const entries = PARTY_MENUS.filter(m => (cart[m.id] || 0) > 0);
+            const total = entries.reduce((sum, m) => sum + cart[m.id], 0);
+            if (total > 0) justOrdered = '';
+            const step = !currentTable ? 'table' : total > 0 ? 'order' : justOrdered ? 'done' : 'menu';
+            document.getElementById('cart-bar').dataset.step = step;
+            document.getElementById('cart-bar-guide').innerHTML = {
+                table: '<b>1</b> 테이블 번호를 눌러주세요',
+                menu: `<b>2</b> ${currentTable}번 테이블 · 메뉴의 <em>+</em> 를 눌러 담아주세요`,
+                order: `<b>3</b> 확인하고 주문해 주세요`,
+                done: justOrdered
+            }[step];
+            document.getElementById('cart-bar-items').innerHTML = entries.map(m =>
+                `<button type="button" onclick="updateCart('${m.id}', -1)" aria-label="${m.name} 하나 빼기">${m.name} <b>${cart[m.id]}</b> <i>✕</i></button>`).join('')
+                + (step === 'order' || step === 'menu' ? '<button type="button" class="change-table" onclick="resetTable()">⇄ 테이블 변경</button>' : '');
+            document.getElementById('cart-bar-order').textContent = `${currentTable}번 테이블 · ${total}개 주문하기`;
+        }
+
+        window.resetTable = function() {
+            currentTable = null;
+            document.querySelectorAll('.table-btn').forEach(btn => btn.setAttribute('aria-pressed', 'false'));
+            document.getElementById('cart-table-badge').textContent = '테이블 미선택';
+            renderCartBar();
+        };
+
+        function renderCart() {
+            renderCartBar();
+            const container = document.getElementById('cart-items-container');
+            if (!container) return;
+
+            const entries = PARTY_MENUS.filter(m => (cart[m.id] || 0) > 0);
+            if (entries.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-4 text-xs font-bold text-slate-400 bg-slate-50 rounded-2xl border-2 border-dashed border-slate-200">
+                        담긴 메뉴가 없습니다. 위 메뉴에서 + 버튼을 눌러 담아주세요! 🍗
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = entries.map(item => {
+                const qty = cart[item.id];
+                return `
+                    <div class="flex items-center justify-between bg-[#FEF9C3] border-2 border-[#111827] rounded-xl px-3 py-2">
+                        <span class="font-comic-cute text-sm text-[#111827]">
+                            ${item.name} <span class="text-[#EF4444]">x ${qty}</span>
+                        </span>
+                        <div class="flex items-center gap-1.5">
+                            <button type="button" onclick="updateCart('${item.id}', -1)"
+                                    class="w-6 h-6 rounded-md bg-white border-2 border-[#111827] font-black text-xs">-</button>
+                            <button type="button" onclick="updateCart('${item.id}', 1)"
+                                    class="w-6 h-6 rounded-md bg-[#FACC15] border-2 border-[#111827] font-black text-xs">+</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function showOrderConfirm(sent, table, items) {
+            const modal = document.getElementById('order-confirm');
+            modal.classList.toggle('failed', !sent);
+            modal.querySelector('.mark').textContent = sent ? '✓' : '!';
+            modal.querySelector('h2').innerHTML = sent ? '주문이<br>완료되었습니다' : '주문이 아직<br>전달되지 않았어요';
+            modal.querySelector('.tno').textContent = `${table}번 테이블`;
+            modal.querySelector('.items').textContent = items.split(', ').join('\n');
+            modal.querySelector('.help').textContent = sent ? '' : '이 화면을 재민대리에게 보여주세요';
+            modal.hidden = false;
+            modal.querySelector('button').focus();
+        }
+
+        window.submitTableOrder = async function() {
+            if (!currentTable) {
+                showToast('🪑 테이블 번호를 먼저 눌러주세요!');
+                document.getElementById('table-picker').scrollIntoView({ behavior: 'smooth', block: 'center' });
+                return;
+            }
+            const entries = PARTY_MENUS.filter(m => (cart[m.id] || 0) > 0);
+            if (entries.length === 0) {
+                showToast('🍗 먼저 주문할 메뉴를 1개 이상 담아주세요!');
+                return;
+            }
+
+            const nicknameInput = document.getElementById('order-nickname');
+            const noteInput = document.getElementById('order-note');
+            const nickname = (nicknameInput && nicknameInput.value.trim()) ? nicknameInput.value.trim() : `${currentTable}번 테이블`;
+            const note = noteInput ? noteInput.value.trim() : '';
+            if (!nicknameInput.value.trim()) {
+                showToast('✍️ 주문자 이름을 입력해 주세요!');
+                nicknameInput.classList.add('need-name');
+                nicknameInput.oninput = () => nicknameInput.classList.remove('need-name');
+                nicknameInput.focus();
+                return;
+            }
+            const itemsSummary = entries.map(m => `${m.name} ${cart[m.id]}개`).join(', ');
+            const now = new Date();
+            const timeLabel = now.toTimeString().slice(0, 5);
+
+            const newOrder = {
+                id: `local-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+                tableNum: currentTable,
+                nickname,
+                items: itemsSummary,
+                note,
+                status: 'pending',
+                timeLabel,
+                createdAt: Date.now()
+            };
+
+            try {
+                if (db && currentUser) {
+                    const ordersRef = collection(db, 'artifacts', appId, 'public', 'data', 'table_orders');
+                    await addDoc(ordersRef, newOrder);
+                } else {
+                    liveOrders = [newOrder, ...liveOrders];
+                    renderLiveOrders();
+                }
+
+                let sent = Boolean(db && currentUser);
+                if (!sent) {
+                    // 파티 주문 서버(server.py)로 전달. 실패하면 sent=false 로 남아 안내 문구가 달라진다.
+                    try {
+                        const res = await fetch('/api/orders', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(newOrder),
+                            signal: AbortSignal.timeout(5000)
+                        });
+                        sent = res.ok;
+                    } catch (e) {
+                        console.warn('주문 서버에 연결하지 못했습니다:', e);
+                    }
+                }
+                justOrdered = sent
+                    ? `✅ 주문 완료! ${itemsSummary}`
+                    : `✅ ${currentTable}번 · ${itemsSummary}<br><em>이 화면을 재민대리에게 보여주세요</em>`;
+                cart = {};
+                renderMenuGrid();
+                renderCart();
+                if (noteInput) noteInput.value = '';
+                showOrderConfirm(sent, currentTable, itemsSummary);
+                megaPartyBlast();
+                            } catch (err) {
+                console.error('주문 전송 오류:', err);
+                liveOrders = [newOrder, ...liveOrders];
+                renderLiveOrders();
+                showToast('🚨 주문이 접수 현황판에 등록되었습니다!');
+            }
+        };
+
+        window.toggleOrderStatus = async function(orderId, currentStatus) {
+            const nextStatus = currentStatus === 'done' ? 'pending' : 'done';
+            try {
+                if (db && currentUser && !String(orderId).startsWith('local-')) {
+                    const orderDoc = doc(db, 'artifacts', appId, 'public', 'data', 'table_orders', orderId);
+                    await updateDoc(orderDoc, { status: nextStatus });
+                } else {
+                    liveOrders = liveOrders.map(o => o.id === orderId ? { ...o, status: nextStatus } : o);
+                    renderLiveOrders();
+                }
+            } catch (err) {
+                console.error('주문 상태 변경 오류:', err);
+                liveOrders = liveOrders.map(o => o.id === orderId ? { ...o, status: nextStatus } : o);
+                renderLiveOrders();
+            }
+        };
+
+        function renderLiveOrders() {
+            const container = document.getElementById('live-orders-container');
+            const badge = document.getElementById('order-count-badge');
+            if (!container || !badge) return;
+            badge.textContent = `${liveOrders.length}건 접수`;
+
+            if (liveOrders.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-5 text-xs font-bold text-slate-400 bg-slate-50 rounded-2xl border-2 border-slate-200">
+                        아직 접수된 추가 주문이 없습니다. 첫 주문을 넣어보세요! 🔥
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = liveOrders.map(order => {
+                const isDone = order.status === 'done';
+                return `
+                    <div class="comic-card-sm rounded-2xl p-3 ${isDone ? 'bg-slate-100 opacity-80' : 'bg-[#FFFDF5]'} flex items-center justify-between gap-2">
+                        <div class="space-y-0.5">
+                            <div class="flex items-center gap-1.5">
+                                <span class="bg-[#111827] text-[#FACC15] px-2 py-0.5 rounded-md font-comic-title text-xs">
+                                    ${order.tableNum}번 테이블
+                                </span>
+                                <span class="text-[11px] font-bold text-slate-500">${order.nickname} · ${order.timeLabel || ''}</span>
+                            </div>
+                            <div class="font-comic-cute text-sm sm:text-base text-[#111827]">
+                                ${order.items}
+                            </div>
+                            ${order.note ? `<div class="text-[11px] font-bold text-[#EC4899]">💬 요청: ${order.note}</div>` : ''}
+                        </div>
+                        <button onclick="toggleOrderStatus('${order.id}', '${order.status}')"
+                                class="comic-btn px-2.5 py-1.5 rounded-xl text-xs font-black shrink-0 ${isDone ? 'bg-[#4ADE80] text-[#111827]' : 'bg-[#EF4444] text-white'}">
+                            ${isDone ? '💳 주문완료' : '🔥 접수대기'}
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // =========================================================================
+        // 7. 파티 BGM, 카운트다운, 럭키 슬롯, 참석 회신(RSVP) 유틸리티
+        // =========================================================================
+        let audioCtx = null;
+        let isBgmPlaying = false;
+        let beatInterval = null;
+        let beatStep = 0;
+
+        window.togglePartyBGM = function() {
+            const btn = document.getElementById('bgm-btn');
+            const eq = document.getElementById('eq-container');
+            const label = document.getElementById('bgm-label');
+
+            if (!isBgmPlaying) {
+                try {
+                    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                    if (audioCtx.state === 'suspended') audioCtx.resume();
+                    isBgmPlaying = true;
+                    eq.classList.add('eq-playing');
+                    label.textContent = '🎶 BGM ON';
+                    btn.classList.replace('bg-[#06B6D4]', 'bg-[#4ADE80]');
+                    startChiptuneBeat();
+                    showToast('🎶 신나는 파티 비트가 시작되었습니다!');
+                } catch (e) {
+                    showToast('오디오를 시작할 수 없습니다.');
+                }
+            } else {
+                isBgmPlaying = false;
+                clearInterval(beatInterval);
+                eq.classList.remove('eq-playing');
+                label.textContent = '🎵 BGM OFF';
+                btn.classList.replace('bg-[#4ADE80]', 'bg-[#06B6D4]');
+            }
+        };
+
+        function startChiptuneBeat() {
+            const melody = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.00, 783.99];
+            beatStep = 0;
+            clearInterval(beatInterval);
+            beatInterval = setInterval(() => {
+                if (!isBgmPlaying || !audioCtx) return;
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(melody[beatStep % melody.length], now);
+                gain.gain.setValueAtTime(0.05, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now);
+                osc.stop(now + 0.19);
+                beatStep++;
+            }, 240);
+        }
+
+        window.megaPartyBlast = function() {
+            if (typeof confetti !== 'function') return;
+            const colors = document.body.classList.contains('theme-b')
+                ? ['#38E8F5', '#FF3D8B', '#8A3DFF', '#F5E663']
+                : ['#FACC15', '#EC4899', '#06B6D4', '#4ADE80', '#EF4444'];
+            confetti({ particleCount: 18, angle: 60, spread: 55, scalar: 0.7, ticks: 90, startVelocity: 30, origin: { x: 0, y: 0.7 }, colors });
+            confetti({ particleCount: 18, angle: 120, spread: 55, scalar: 0.7, ticks: 90, startVelocity: 30, origin: { x: 1, y: 0.7 }, colors });
+        };
+
+        function updateCountdown() {
+            const target = new Date('2026-12-10T18:00:00+09:00').getTime();
+            const diff = target - Date.now();
+            if (diff <= 0) {
+                document.getElementById('countdown-status').textContent = '🔥 지금 파티 진행 중!';
+                return;
+            }
+            const d = Math.floor(diff / 86400000);
+            const h = Math.floor((diff % 86400000) / 3600000);
+            const m = Math.floor((diff % 3600000) / 60000);
+            const s = Math.floor((diff % 60000) / 1000);
+            document.getElementById('cd-days').textContent = String(d).padStart(2, '0');
+            document.getElementById('cd-hours').textContent = String(h).padStart(2, '0');
+            document.getElementById('cd-mins').textContent = String(m).padStart(2, '0');
+            document.getElementById('cd-secs').textContent = String(s).padStart(2, '0');
+        }
+
+        // 럭키 슬롯
+        const partyCharacters = [
+            { reels: ['🏆', '💰', '👑'], title: '상금 쓸어담는 메인 캐리!', desc: '오늘 게임의 진정한 MVP! 상금 봉투를 거머쥘 관상입니다!' },
+            { reels: ['🔥', '🎤', '🪩'], title: '텐션 폭발 분위기 메이커!', desc: '웃음과 리액션으로 테이블 온도를 100도까지 올리는 파티 인싸!' },
+            { reels: ['🍗', '🍖', '😋'], title: 'AZIT 미식 정복 먹방 요정!', desc: '6대 메뉴 완전 정복! 재민대리 카드를 가장 알차게 활용할 주인공!' },
+            { reels: ['🤝', '💬', '🥳'], title: '타팀 친화력 만렙 네트워킹 왕!', desc: '평소 인사만 나누던 옆 팀 동료와 절친이 되어 돌아갈 운명!' }
+        ];
+        window.joinGame = function() {
+            const name = document.getElementById('game-name').value.trim();
+            const team = document.getElementById('game-team').value.trim();
+            if (!name) {
+                showToast('이름을 입력해 주세요.');
+                return;
+            }
+            const text = `[게임 참여 신청] ${name}${team ? ` (${team})` : ''}`;
+            const status = document.getElementById('game-join-status');
+            status.textContent = text;
+            status.classList.remove('hidden');
+            copyText(text, '신청 문구를 복사했습니다. 진행자에게 보내주세요!');
+        };
+
+        let isSpinning = false;
+        window.spinPartySlot = function() {
+            if (isSpinning) return;
+            isSpinning = true;
+            const box = document.getElementById('slot-machine-box');
+            const r1 = document.getElementById('reel-1');
+            const r2 = document.getElementById('reel-2');
+            const r3 = document.getElementById('reel-3');
+            const icons = ['🏆', '🔥', '🍗', '🍀', '🪩', '💰', '🎮'];
+            box.classList.add('slot-spinning');
+
+            const timer = setInterval(() => {
+                r1.textContent = icons[Math.floor(Math.random() * icons.length)];
+                r2.textContent = icons[Math.floor(Math.random() * icons.length)];
+                r3.textContent = icons[Math.floor(Math.random() * icons.length)];
+            }, 75);
+
+            setTimeout(() => {
+                clearInterval(timer);
+                box.classList.remove('slot-spinning');
+                const res = partyCharacters[Math.floor(Math.random() * partyCharacters.length)];
+                r1.textContent = res.reels[0];
+                r2.textContent = res.reels[1];
+                r3.textContent = res.reels[2];
+                document.getElementById('slot-title').textContent = res.title;
+                document.getElementById('slot-desc').textContent = res.desc;
+                megaPartyBlast();
+                isSpinning = false;
+            }, 850);
+        };
+
+        // RSVP 생성기
+        let selectedAttend = '무조건 참석합니다! 🎉';
+        let selectedMood = '🔥텐션만렙';
+
+        window.selectAttend = function(status) {
+            selectedAttend = status;
+            const yesBtn = document.getElementById('btn-attend-yes');
+            const lateBtn = document.getElementById('btn-attend-late');
+            if (status.includes('무조건')) {
+                yesBtn.className = 'comic-btn py-2.5 px-3 rounded-xl font-comic-cute text-sm bg-[#EC4899] text-white';
+                lateBtn.className = 'comic-btn py-2.5 px-3 rounded-xl font-comic-cute text-sm bg-white text-[#111827]';
+            } else {
+                lateBtn.className = 'comic-btn py-2.5 px-3 rounded-xl font-comic-cute text-sm bg-[#EC4899] text-white';
+                yesBtn.className = 'comic-btn py-2.5 px-3 rounded-xl font-comic-cute text-sm bg-white text-[#111827]';
+            }
+            updateRsvpPreview();
+        };
+
+        window.selectMood = function(btn, mood) {
+            selectedMood = mood;
+            document.querySelectorAll('.mood-chip').forEach(b => {
+                b.className = 'mood-chip comic-btn px-3 py-1.5 rounded-full text-xs font-black bg-white text-[#111827]';
+            });
+            btn.className = 'mood-chip comic-btn px-3 py-1.5 rounded-full text-xs font-black bg-[#FACC15] text-[#111827]';
+            updateRsvpPreview();
+        };
+
+        window.updateRsvpPreview = function() {
+            const name = document.getElementById('guest-name').value.trim();
+            const prefix = name ? `[${name}] ` : '[AI부 연말 파티 RSVP] ';
+            document.getElementById('rsvp-preview').textContent =
+                `${prefix}${selectedAttend} | 배지: ${selectedMood} (12/10 AZIT 스튜디오에서 봬요!)`;
+        };
+
+        window.copyRsvp = function() {
+            const txt = document.getElementById('rsvp-preview').textContent;
+            copyText(txt, '🎉 참석 회신 복사 완료! 단톡방/슬랙에 붙여넣으세요!');
+            megaPartyBlast();
+        };
+
+        window.copyText = function(text, msg) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast(msg);
+            } catch (e) {
+                showToast('복사에 실패했습니다.');
+            }
+            document.body.removeChild(ta);
+        };
+
+        let toastTimer;
+        window.showToast = function(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            toast.classList.remove('opacity-0', 'translate-y-3');
+            toast.classList.add('opacity-100', 'translate-y-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'translate-y-3');
+            }, 2600);
+        };
+
+        // 초기화 실행
+        function renderLucideIconsSafe() {
+            try {
+                if (typeof window.lucide !== 'undefined' && typeof window.lucide.createIcons === 'function') {
+                    window.lucide.createIcons();
+                }
+            } catch (err) {
+                console.warn('Lucide 아이콘 렌더링 건너뜀:', err);
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderLucideIconsSafe();
+            renderMenuGrid();
+            renderCart();
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+            initFirestoreOrders();
+        });
+
+        window.addEventListener('load', () => {
+            renderLucideIconsSafe();
+            setTimeout(megaPartyBlast, 300); // 접속하면 자동 폭죽
+            setInterval(() => { if (!document.hidden) megaPartyBlast(); }, 15000); // 15초마다 반복
+        });
+    </script>
+    <!-- 플립 시계 효과: cd-* 값이 바뀌면 판을 넘긴다 -->
+    <script>
+        document.querySelectorAll('[id^="cd-"]').forEach(src => {
+            const flip = document.createElement('div');
+            flip.className = 'flip';
+            flip.innerHTML = ['top', 'bottom', 'flap-top', 'flap-bottom'].map(c => `<div class="${c}"><span></span></div>`).join('');
+            src.after(flip);
+            const [top, bottom, flapTop, flapBottom] = flip.querySelectorAll('span');
+            let shown = src.textContent.trim();
+            [top, bottom, flapTop, flapBottom].forEach(el => el.textContent = shown);
+            new MutationObserver(() => {
+                const next = src.textContent.trim();
+                if (next === shown) return;
+                flip.classList.remove('go');
+                bottom.textContent = flapTop.textContent = shown;
+                top.textContent = flapBottom.textContent = next;
+                void flip.offsetWidth; // 애니메이션 다시 시작
+                flip.classList.add('go');
+                shown = next;
+            }).observe(src, { childList: true });
+        });
+    </script>
+    <!-- B안 배경 그림 -->
+    <div id="neon-bg" aria-hidden="true"></div>
+    <script>
+        (() => {
+            let seed = 7;
+            const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+            const C = { red: '#ff3b5c', blue: '#3d6bff', cyan: '#35c8ff', yellow: '#ffc83d', pink: '#ff45c8', purple: '#9b4dff', green: '#4dff88', orange: '#ff8a2a' };
+            // 입체 블록 한 칸
+            const cube = (x, y, z, c) => {
+                const d = z * .32;
+                return `<g stroke="${c}" stroke-width="1.1" stroke-linejoin="round" fill="${c}">
+                    <path fill-opacity=".45" d="M${x} ${y}l${d} ${-d}h${z}l${-d} ${d}z"/>
+                    <path fill-opacity=".18" d="M${x + z} ${y}l${d} ${-d}v${z}l${-d} ${d}z"/>
+                    <rect fill-opacity=".28" x="${x}" y="${y}" width="${z}" height="${z}"/></g>`;
+            };
+            const glow = (c, body) => `<g style="filter:drop-shadow(0 0 4px ${c})">${body}</g>`;
+            const horizon = 520;
+            let stars = '';
+            for (let i = 0; i < 260; i++) stars += `<circle cx="${rnd() * 1200 - 400}" cy="${rnd() * horizon}" r="${rnd() * 1.1 + .2}" fill="#cfe0ff" opacity="${rnd() * .7 + .2}"/>`;
+            // 은하수
+            let milky = '';
+            for (let i = 0; i < 170; i++) {
+                const y = rnd() * horizon;
+                const x = 190 + Math.sin(y / 70) * 18 + (rnd() - .5) * 42;
+                milky += `<circle cx="${x}" cy="${y}" r="${rnd() * 1.6 + .3}" fill="#7fb4ff" opacity="${rnd() * .8}"/>`;
+            }
+            let grid = '';
+            for (let i = -30; i <= 30; i++) grid += `<line x1="200" y1="${horizon}" x2="${200 + i * 75}" y2="800"/>`;
+            for (let y = horizon + 4, gap = 5; y < 800; y += gap, gap *= 1.22) grid += `<line x1="-400" y1="${y}" x2="800" y2="${y}"/>`;
+            // 블록 탑: [x, 칸 크기, 층 높이들]
+            const palette = Object.values(C);
+            let towers = '';
+            [[-8, 24, [7, 5, 3]], [338, 24, [3, 5, 8]], [96, 11, [5, 8, 4]], [270, 11, [4, 9, 6]], [-150, 26, [5, 8, 6]], [470, 26, [7, 4, 9]],
+             [142, 6, [4, 7]], [240, 6, [8, 5]], [-300, 22, [4, 6]], [640, 22, [6, 3]]].forEach(([x, z, cols]) => {
+                cols.forEach((h, i) => {
+                    for (let r = 0; r < h; r++) {
+                        const c = palette[Math.floor(rnd() * palette.length)];
+                        const y = horizon + z * .5 - (r + 1) * z;
+                        towers += glow(c, cube(x + i * z, y, z, c));
+                        towers += `<rect x="${x + i * z + 2}" y="${horizon + z * .5 + r * z * 1.6}" width="${z - 4}" height="${z * 1.3}" fill="${c}" opacity="${Math.max(0, .22 - r * .035)}"/>`;
+                    }
+                });
+            });
+            // 떠다니는 블록: [x, y, 칸 크기, 색, 모양]
+            const S1 = [[0, 0], [0, 1], [1, 1], [1, 2]], I = [[0, 0], [1, 0], [2, 0], [3, 0]], L = [[0, 0], [0, 1], [0, 2], [1, 2]], T = [[0, 0], [1, 0], [2, 0], [1, 1]];
+            const floats = [[40, 40, 16, C.red, S1], [30, 150, 15, C.cyan, I], [310, 30, 17, C.blue, S1], [250, 150, 12, C.yellow, L], [330, 215, 17, C.pink, L],
+                            [92, 255, 13, C.purple, T], [262, 305, 13, C.green, S1], [20, 330, 12, C.pink, L], [320, 390, 10, C.cyan, I]]
+                .map(([x, y, z, c, shape], i) => `<g class="float" style="animation-delay:${-i * .8}s">${glow(c, shape.map(([a, b]) => cube(x + a * z, y + b * z, z, c)).join(''))}</g>`)
+                .join('');
+            document.getElementById('neon-bg').innerHTML = `
+                <svg viewBox="-400 0 1200 800" preserveAspectRatio="xMidYMax slice">
+                    <defs>
+                        <linearGradient id="nb-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#030212"/><stop offset=".7" stop-color="#0b0a45"/><stop offset="1" stop-color="#3b1488"/></linearGradient>
+                        <linearGradient id="nb-floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a1290"/><stop offset=".35" stop-color="#0e0738"/><stop offset="1" stop-color="#04031a"/></linearGradient>
+                        <radialGradient id="nb-sun"><stop offset="0" stop-color="#fff"/><stop offset=".15" stop-color="#ff8cf0" stop-opacity=".95"/><stop offset="1" stop-color="#8a2bff" stop-opacity="0"/></radialGradient>
+                    </defs>
+                    <rect x="-400" width="1200" height="${horizon}" fill="url(#nb-sky)"/>
+                    <rect x="-400" y="${horizon}" width="1200" height="${800 - horizon}" fill="url(#nb-floor)"/>
+                    ${stars}${milky}
+                    <ellipse cx="200" cy="${horizon}" rx="170" ry="60" fill="url(#nb-sun)"/>
+                    <g stroke="#b45cff" stroke-width="1.1" opacity=".85" style="filter:drop-shadow(0 0 3px #b45cff)">${grid}</g>
+                    <line x1="-400" y1="${horizon}" x2="800" y2="${horizon}" stroke="#ffc4ff" stroke-width="1.5"/>
+                    ${towers}${floats}
+                </svg>`;
+        })();
+    </script>
+    <!-- 홈 제목을 한 글자씩 써 내려간다 -->
+    <script>
+        (() => {
+            const title = document.querySelector('#view-home h1');
+            const walker = document.createTreeWalker(title, NodeFilter.SHOW_TEXT);
+            const nodes = [];
+            while (walker.nextNode()) if (walker.currentNode.textContent.trim()) nodes.push(walker.currentNode);
+            title.setAttribute('aria-label', title.textContent.replace(/\s+/g, ' ').trim());
+            let i = 0;
+            nodes.forEach(node => {
+                const frag = document.createDocumentFragment();
+                [...node.textContent.trim()].forEach(ch => {
+                    const el = document.createElement('span');
+                    el.className = 'type-char';
+                    el.textContent = ch;
+                    const delay = `${(0.3 + i++ * 0.11).toFixed(2)}s`;
+                    el.style.animationDelay = delay;
+                    el.style.setProperty('--d', delay);
+                    frag.appendChild(el);
+                });
+                node.replaceWith(frag);
+            });
+        })();
+    </script>
+</body>
+</html>
