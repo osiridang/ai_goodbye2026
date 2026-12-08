@@ -445,7 +445,7 @@
         #view-home > section:first-of-type > .relative { margin-bottom: 0 !important; }
         #view-home > section:first-of-type > .relative > div:first-child { margin-bottom: 0 !important; padding-bottom: 82px !important; }
         /* 제목 위 날짜 */
-        .hero-date { margin-bottom: 8px; text-align: center; font-family: 'Orbitron', 'IBM Plex Sans KR', sans-serif; font-weight: 600; font-size: 12px; letter-spacing: .08em; color: #38E8F5; text-shadow: 0 0 10px rgba(56,232,245,.7); }
+        .hero-date { margin-bottom: 8px; text-align: center; font-family: 'Orbitron', 'IBM Plex Sans KR', sans-serif; font-weight: 600; font-size: 15px; letter-spacing: .08em; color: #38E8F5; text-shadow: 0 0 10px rgba(56,232,245,.7); }
         .countdown-art { overflow: visible; }
         #view-home > section:first-of-type > .relative > div:first-child { overflow: visible !important; }
         #view-home .countdown-overlay { z-index: 20; }
@@ -1512,6 +1512,10 @@
                 document.getElementById('countdown-status').textContent = '🔥 지금 파티 진행 중!';
                 return;
             }
+            // D-day 는 한국 날짜 기준 (당일은 D-DAY)
+            const kstDay = t => Math.floor((t + 9 * 3600000) / 86400000);
+            const left = kstDay(target) - kstDay(Date.now());
+            document.getElementById('countdown-status').textContent = left > 0 ? `D-${left} 두근두근!` : 'D-DAY 두근두근!';
             const d = Math.floor(diff / 86400000);
             const h = Math.floor((diff % 86400000) / 3600000);
             const m = Math.floor((diff % 3600000) / 60000);
