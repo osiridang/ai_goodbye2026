@@ -530,7 +530,7 @@
         body.theme-b .countdown-art .twinkle { fill: #fff; }
         body.theme-b .countdown-art [fill="#FACC15"] { fill: #fff; }
         body.theme-b .countdown-art [stroke="#FACC15"] { stroke: #fff; }
-        body.theme-b .countdown-art .belly-text { fill: #fff; filter: none; }
+        body.theme-b .countdown-art .belly-text { fill: #39FF14; filter: drop-shadow(0 0 4px #39FF14); }
         body.theme-b .countdown-overlay div:has(> [id^="cd-"]) { border: 1px solid rgba(255,255,255,.14) !important; box-shadow: none !important; }
         body.theme-b .countdown-overlay div:has(> [id^="cd-"]) > div:not(.flip) { color: #A9AECB !important; }
         body.theme-b .countdown-overlay .flip.flip div[class] { text-shadow: none !important; }
@@ -539,6 +539,21 @@
         body.theme-b #view-home button[onclick="switchTab('game')"] { background: rgba(18,18,42,.94) !important; border: 2px solid #00D4FF !important; box-shadow: 0 0 18px rgba(0,212,255,.65) !important; }
         body.theme-b #view-home button[onclick="switchTab('menu')"] *, body.theme-b #view-home button[onclick="switchTab('game')"] span { color: #fff !important; text-shadow: none !important; filter: none !important; }
         body.theme-b #view-home .countdown-overlay .flex span, body.theme-b #view-home #countdown-status { font-size: 11px !important; }
+        /* 하단 메뉴: 화면 바닥에 여백 없이 붙임 */
+        body.theme-b nav.fixed { left: 0 !important; right: 0 !important; bottom: 0 !important; border-radius: 18px 18px 0 0 !important; border-width: 1px 0 0 !important; padding-bottom: calc(6px + env(safe-area-inset-bottom)) !important; }
+        body.theme-b #cart-bar { bottom: calc(90px + env(safe-area-inset-bottom)); }
+        body.theme-b #view-home > * + * { margin-top: 6px !important; }
+        /* 홈 바로가기: 좌우 버튼 두 개 */
+        #view-home > section:has(button[onclick="switchTab('game')"]) { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: stretch; }
+        #view-home > section:has(button[onclick="switchTab('game')"]) > * { margin: 0 !important; min-width: 0; }
+        #view-home > section > div.grid:has(button[onclick="switchTab('menu')"]) { display: grid; }
+        #view-home button[onclick="switchTab('menu')"], #view-home button[onclick="switchTab('game')"] { display: flex !important; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 14px 8px !important; text-align: center; border-radius: 18px !important; }
+        #view-home .hub-emoji { font-size: 30px; line-height: 1.2; }
+        #view-home .hub-title { font-size: 18px; font-weight: 700; white-space: nowrap; }
+        #view-home .hub-sub { font-size: 12px; opacity: .7; }
+        /* 로봇 크기 */
+        #view-home .countdown-art { width: 62% !important; height: auto !important; margin-left: auto; margin-right: auto; display: block; top: -8px; }
+        #view-home > section:first-of-type > .relative > div:first-child { padding-bottom: 126px !important; }
         #neon-bg .float { animation: blockFall 12s steps(60) infinite; }
         @keyframes blockFall { from { transform: translateY(var(--from)); } to { transform: translateY(var(--to)); } }
     </style>
@@ -714,8 +729,11 @@
                 <div class="speech-bubble rounded-2xl p-4 mt-4 text-sm leading-relaxed font-bold text-[#111827]">
                     <div class="grid grid-cols-1 gap-1 text-xs sm:text-[13px]">
                         <div><span class="font-black">일시:</span> 12월 10일(목) 18:00</div>
-                        <div><span class="font-black">장소:</span> AZIT 스튜디오</div>
-                        <div><span class="font-black">이벤트:</span> 게임 & 상금</div>
+                        <div class="flex justify-center items-center gap-2 whitespace-nowrap">
+                            <span><span class="font-black">장소:</span> AZIT 스튜디오</span>
+                            <span aria-hidden="true" class="opacity-40">|</span>
+                            <span><span class="font-black">이벤트:</span> 게임 & 상금</span>
+                        </div>
                     </div>
                 </div>
 
@@ -731,31 +749,18 @@
             <div class="grid grid-cols-1 gap-2.5">
                 <button onclick="switchTab('menu')"
                         class="comic-btn w-full text-left rounded-3xl p-4 bg-[#EF4444] text-white relative overflow-hidden flex items-center justify-between gap-3">
-                    <div class="space-y-1">
-                        <span class="inline-block bg-[#FACC15] text-[#111827] border-2 border-[#111827] px-2.5 py-0.5 rounded-full text-[11px] font-black">
-                            🪑 테이블 번호만 누르면 주문!
-                        </span>
-                        <h3 class="font-comic-title text-xl sm:text-2xl text-white drop-shadow-[2px_2px_0px_#111827]">
-                            🍗 연구소 아지트 파티 메뉴판
-                        </h3>
-                        <p class="text-xs font-bold text-[#FEF08A]">
-                            치킨·족발보쌈·삼겹살·칵테일·디저트·떡볶이
-                        </p>
-                    </div>
-                    <div class="w-12 h-12 rounded-2xl bg-white text-[#111827] border-3 border-[#111827] flex items-center justify-center shrink-0 font-black text-xl">
-                        →
-                    </div>
+                    <span class="hub-emoji" aria-hidden="true">🍗</span>
+                    <span class="hub-title">파티 메뉴판</span>
+                    <span class="hub-sub">테이블 번호로 주문</span>
                 </button>
 
             </div>
 
             
             <button onclick="switchTab('game')" class="comic-btn w-full text-left rounded-3xl p-4 bg-white flex items-center justify-between gap-3">
-                    <span>
-                        <span class="block font-comic-title text-lg text-[#111827]">🎮 게임 참여하기</span>
-                        <span class="block text-xs font-bold text-slate-500 mt-0.5">이름을 적고 상금 게임에 신청하세요</span>
-                    </span>
-                    <span class="font-black text-lg">→</span>
+                    <span class="hub-emoji" aria-hidden="true">🎮</span>
+                    <span class="hub-title">게임 참여하기</span>
+                    <span class="hub-sub">준비중...</span>
                 </button>
             </div>
 
