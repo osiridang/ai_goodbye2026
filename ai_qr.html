@@ -504,6 +504,11 @@
         .menu-board { cursor: pointer; transform-box: fill-box; transform-origin: center; animation: boardNudge 1.8s ease-in-out infinite; }
         .menu-board:focus-visible { outline: 2px solid #38E8F5; }
         @keyframes boardNudge { 0%, 100% { transform: rotate(4deg) scale(1); } 50% { transform: rotate(-2deg) scale(1.08); } }
+        /* 게임 탭: 준비중 (기존 내용은 숨김. 아래 첫 줄을 지우면 다시 보임) */
+        #view-game > section:not(.game-soon) { display: none !important; }
+        #view-game .game-soon { padding: 90px 20px; text-align: center; }
+        #view-game .game-soon h2 { font-family: 'GmarketSans', sans-serif; font-size: 26px; }
+        #view-game .game-soon p { margin-top: 18px; font-size: 34px; font-weight: 700; color: #FF3D8B; }
         #neon-bg .float { animation: blockFloat 5s ease-in-out infinite alternate; }
         @keyframes blockFloat { from { transform: translateY(-9px); } to { transform: translateY(11px); } }
     </style>
@@ -822,6 +827,10 @@
             <!-- VIEW 3: 🏆 상금 게임 & 럭키 슬롯 (GAME)                               -->
             <!-- ===================================================================== -->
             <div id="view-game" class="view-section hidden space-y-4">
+                <section class="game-soon comic-panel rounded-3xl bg-white">
+                    <h2>게임 참여</h2>
+                    <p>준비중...</p>
+                </section>
                 <section class="comic-panel rounded-3xl p-5 bg-white space-y-3">
                     <h2 class="font-comic-title text-xl text-[#111827]">🎮 게임 참여하기</h2>
                     <p class="text-xs font-bold text-slate-500">신청 문구가 복사됩니다. 진행자에게 붙여넣어 보내주세요.</p>
