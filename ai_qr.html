@@ -509,6 +509,35 @@
         #view-game .game-soon { padding: 90px 20px; text-align: center; }
         #view-game .game-soon h2 { font-family: 'GmarketSans', sans-serif; font-size: 26px; }
         #view-game .game-soon p { margin-top: 18px; font-size: 34px; font-weight: 700; color: #FF3D8B; }
+        /* 모바일 터치: 숫자 버튼 크게, 눌림 표시 */
+        .qty-row button, #cart-bar button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; }
+        #menu-grid > div { min-width: 0; padding: 7px !important; }
+        #menu-grid .qty-row button { flex: 1 1 0; width: auto; min-width: 0; height: 50px; border-radius: 12px; font-size: 28px; line-height: 1; }
+        #menu-grid .qty-row span { flex: none; min-width: 30px; font-size: 24px; }
+        #cart-bar-tables button.table-btn { height: 58px; font-size: 24px; }
+        #cart-bar-items button { min-height: 40px; }
+        #cart-bar-items .change-table { min-height: 36px; }
+        #menu-grid .qty-row button, #cart-bar-tables button, #cart-bar-items button { transition: transform .08s, background-color .08s; }
+        body.theme-b #menu-grid .qty-row button:active, body.theme-b #cart-bar-tables button.table-btn:active, body.theme-b #cart-bar-items button:active {
+            transform: scale(.9) !important; background: #FF3D8B !important; color: #fff !important; }
+        /* ===== 홈 컬러 정리: 핑크(포인트) · 하늘색(로봇 선) · 흰색만. 이 블록을 지우면 이전 색 ===== */
+        body.theme-b #view-home > section:first-of-type { border-color: rgba(255,255,255,.12) !important; }
+        body.theme-b #view-home .hero-date { color: #fff !important; text-shadow: none !important; opacity: 1; }
+        body.theme-b #view-home h1 > span.block { text-shadow: 3px 3px 0 #FF3D8B !important; }
+        body.theme-b .bgm-corner.bgm-corner { border: 1px solid rgba(255,255,255,.25) !important; box-shadow: none !important; }
+        body.theme-b .bgm-corner.bgm-corner .eq-bar { background: #fff; }
+        body.theme-b .bgm-corner.bgm-corner .bgm-note { color: #fff; text-shadow: none; }
+        body.theme-b .countdown-art .twinkle { fill: #fff; }
+        body.theme-b .countdown-art [fill="#FACC15"] { fill: #fff; }
+        body.theme-b .countdown-art [stroke="#FACC15"] { stroke: #fff; }
+        body.theme-b .countdown-art .belly-text { fill: #fff; filter: none; }
+        body.theme-b .countdown-overlay div:has(> [id^="cd-"]) { border: 1px solid rgba(255,255,255,.14) !important; box-shadow: none !important; }
+        body.theme-b .countdown-overlay div:has(> [id^="cd-"]) > div:not(.flip) { color: #A9AECB !important; }
+        body.theme-b .countdown-overlay .flip.flip div[class] { text-shadow: none !important; }
+        body.theme-b #view-home .countdown-overlay .flex span, body.theme-b #countdown-status { color: #fff !important; text-shadow: none !important; }
+        body.theme-b #view-home button[onclick="switchTab('menu')"] { background: rgba(18,18,42,.94) !important; border: 2px solid #FF3D8B !important; box-shadow: none !important; }
+        body.theme-b #view-home button[onclick="switchTab('game')"] { background: rgba(18,18,42,.94) !important; border: 1px solid rgba(255,255,255,.14) !important; box-shadow: none !important; }
+        body.theme-b #view-home button[onclick="switchTab('menu')"] *, body.theme-b #view-home button[onclick="switchTab('game')"] span { color: #fff !important; text-shadow: none !important; filter: none !important; }
         #neon-bg .float { animation: blockFloat 5s ease-in-out infinite alternate; }
         @keyframes blockFloat { from { transform: translateY(-9px); } to { transform: translateY(11px); } }
     </style>
@@ -684,7 +713,7 @@
                 <div class="speech-bubble rounded-2xl p-4 mt-4 text-sm leading-relaxed font-bold text-[#111827]">
                     <div class="grid grid-cols-1 gap-1 text-xs sm:text-[13px]">
                         <div><span class="font-black">일시:</span> 12월 10일(목) 18:00</div>
-                        <div><span class="font-black">장소:</span> AZIT 스튜디오 <button type="button" onclick="switchTab('location')" class="way-btn">오시는 길</button></div>
+                        <div><span class="font-black">장소:</span> AZIT 스튜디오</div>
                         <div><span class="font-black">이벤트:</span> 게임 & 상금</div>
                     </div>
                 </div>
@@ -1053,6 +1082,7 @@
             }
         }
 
+        document.addEventListener('touchstart', () => {}, { passive: true }); // iOS에서 눌림(:active) 표시
         window.selectTable = function(num) {
             currentTable = num;
             document.querySelectorAll('.table-btn').forEach(btn => {
@@ -1097,7 +1127,7 @@
                     <div class="comic-card-sm bg-[#FFFDF5] text-[#111827] rounded-2xl p-2.5 flex flex-col justify-between space-y-2 ${qty > 0 ? 'ring-4 ring-[#FACC15]' : ''}">
                         <img src="${item.img}" alt="${item.name}" class="menu-photo">
 
-                        <div class="flex items-center justify-between gap-1 pt-1 border-t-2 border-dashed border-slate-200">
+                        <div class="qty-row flex items-center justify-between gap-1 pt-1 border-t-2 border-dashed border-slate-200">
                             <button type="button" onclick="updateCart('${item.id}', -1)"
                                     class="comic-btn w-8 h-8 rounded-lg bg-slate-200 text-[#111827] font-black text-base flex items-center justify-center">
                                 -
