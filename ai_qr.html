@@ -560,6 +560,10 @@
         #cart-bar #cart-bar-tables { margin: 6px 0 4px; gap: 9px; }
         #cart-bar[data-step="table"] #cart-bar-items:not(:empty) { margin: 14px 0 2px; }
         body.theme-b #cart-bar-items button:not(.change-table) { border: 1.5px solid #38E8F5; }
+        /* ===== 앱 주문 기능 끔: 메뉴판은 보기 전용. 이 블록을 지우면 주문 기능이 다시 보임 ===== */
+        #cart-bar, #menu-grid .qty-row, #view-menu > section:not(.menu-poster-bg) { display: none !important; }
+        body[data-tab="menu"] main { padding-bottom: 100px !important; }
+        #view-menu .order-notice { padding: 4px 0; text-align: center; font-size: 19px; font-weight: 700; color: #FF3D8B; word-break: keep-all; }
         #neon-bg .float { animation: blockFall 12s steps(60) infinite; }
         @keyframes blockFall { from { transform: translateY(var(--from)); } to { transform: translateY(var(--to)); } }
     </style>
@@ -672,14 +676,14 @@
                                 <line x1="25" y1="10" x2="36" y2="5" stroke="#4ADE80" stroke-width="3.5" stroke-linecap="round"/>
                             </g>
                             </g>
-                            <!-- 오른손 옆 메뉴판: 누르면 메뉴 주문으로 이동 -->
-                            <g class="menu-board" role="button" tabindex="0" aria-label="메뉴 주문하기" onclick="switchTab('menu')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();switchTab('menu')}">
+                            <!-- 오른손 옆 메뉴판: 누르면 메뉴판으로 이동 -->
+                            <g class="menu-board" role="button" tabindex="0" aria-label="메뉴판 보기" onclick="switchTab('menu')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();switchTab('menu')}">
                                 <rect x="296" y="62" width="62" height="82" rx="8" style="fill:#FFF8E1;stroke:#FF3D8B;stroke-width:3.5"/>
                                 <rect x="314" y="56" width="26" height="11" rx="4" style="fill:#FF3D8B"/>
                                 <text x="327" y="85" text-anchor="middle" style="fill:#111827;font-weight:700" font-size="15">MENU</text>
                                 <path d="M308 93h38M308 102h38M308 111h26" style="stroke:#9CA3AF;stroke-width:3;stroke-linecap:round;fill:none"/>
                                 <rect x="303" y="119" width="48" height="19" rx="9.5" style="fill:#FF3D8B"/>
-                                <text x="327" y="132.5" text-anchor="middle" style="fill:#fff;font-weight:700" font-size="11.5">주문 ▶</text>
+                                <text x="327" y="132.5" text-anchor="middle" style="fill:#fff;font-weight:700" font-size="11.5">보기 ▶</text>
                             </g>
                             <!-- 헤드셋 & 머리 -->
                             <rect x="114" y="72" width="14" height="32" rx="7" fill="#EC4899" stroke="#111827" stroke-width="3.5"/>
@@ -757,7 +761,7 @@
                         class="comic-btn w-full text-left rounded-3xl p-4 bg-[#EF4444] text-white relative overflow-hidden flex items-center justify-between gap-3">
                     <span class="hub-emoji" aria-hidden="true">🍗</span>
                     <span class="hub-title">파티 메뉴판</span>
-                    <span class="hub-sub">테이블 번호로 주문</span>
+                    <span class="hub-sub">재민이에게 주문</span>
                 </button>
 
             </div>
@@ -803,20 +807,13 @@
                         </div>
                     </div>
 
+                    <p class="order-notice">재민이에게 주문해 주세요</p>
+
                     <!-- 6대 메뉴 그리드 -->
                     <div id="menu-grid" class="grid grid-cols-2 gap-2.5">
                         <!-- JavaScript renderMenuGrid()로 렌더링 -->
                     </div>
 
-                    <!-- 재민대리(카드보유) 즉시 주문 특보 배너 -->
-                    <div class="comic-card-sm bg-[#FACC15] text-[#111827] rounded-2xl p-3 text-center space-y-1">
-                        <div class="font-comic-title text-base sm:text-lg text-[#DC2626]">
-                            🚨 !! 음식이 부족할 시 !!
-                        </div>
-                        <p class="font-comic-cute text-xs sm:text-sm leading-snug">
-                            <span class="bg-[#111827] text-[#FACC15] px-2 py-0.5 rounded-md">재민대리 (카드보유)</span>에게 요청해주세요! → 즉시 주문 가능 ←
-                        </p>
-                    </div>
                 </section>
 
                 <!-- 테이블 장바구니 & 주문 전송 카드 -->
@@ -1004,7 +1001,7 @@
                 <button id="nav-menu" onclick="switchTab('menu')"
                         class="nav-tab-btn py-2 px-1 rounded-xl border-2 border-[#111827] bg-white text-[#111827] font-comic-cute text-xs flex flex-col items-center justify-center gap-0.5 shadow-[2px_2px_0px_#111827]">
                     <i data-lucide="utensils"></i>
-                    <span>메뉴 주문</span>
+                    <span>메뉴판</span>
                 </button>
                 <button id="nav-game" onclick="switchTab('game')"
                         class="nav-tab-btn py-2 px-1 rounded-xl border-2 border-[#111827] bg-white text-[#111827] font-comic-cute text-xs flex flex-col items-center justify-center gap-0.5 shadow-[2px_2px_0px_#111827]">
