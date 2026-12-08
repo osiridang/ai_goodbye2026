@@ -442,7 +442,7 @@
         #view-home > section:first-of-type > .relative { margin-bottom: 0 !important; }
         #view-home > section:first-of-type > .relative > div:first-child { margin-bottom: 0 !important; padding-bottom: 82px !important; }
         /* 제목 위 날짜 */
-        .hero-date { margin-bottom: 8px; text-align: center; font-family: 'Orbitron', 'IBM Plex Sans KR', sans-serif; font-weight: 800; font-size: 20px; letter-spacing: .08em; color: #38E8F5; text-shadow: 0 0 10px rgba(56,232,245,.7); }
+        .hero-date { margin-bottom: 8px; text-align: center; font-family: 'Orbitron', 'IBM Plex Sans KR', sans-serif; font-weight: 600; font-size: 12px; letter-spacing: .08em; color: #38E8F5; text-shadow: 0 0 10px rgba(56,232,245,.7); }
         .countdown-art { overflow: visible; }
         #view-home > section:first-of-type > .relative > div:first-child { overflow: visible !important; }
         #view-home .countdown-overlay { z-index: 20; }
@@ -535,11 +535,12 @@
         body.theme-b .countdown-overlay div:has(> [id^="cd-"]) > div:not(.flip) { color: #A9AECB !important; }
         body.theme-b .countdown-overlay .flip.flip div[class] { text-shadow: none !important; }
         body.theme-b #view-home .countdown-overlay .flex span, body.theme-b #countdown-status { color: #fff !important; text-shadow: none !important; }
-        body.theme-b #view-home button[onclick="switchTab('menu')"] { background: rgba(18,18,42,.94) !important; border: 2px solid #FF3D8B !important; box-shadow: none !important; }
-        body.theme-b #view-home button[onclick="switchTab('game')"] { background: rgba(18,18,42,.94) !important; border: 1px solid rgba(255,255,255,.14) !important; box-shadow: none !important; }
+        body.theme-b #view-home button[onclick="switchTab('menu')"] { background: rgba(18,18,42,.94) !important; border: 2px solid #FF3D8B !important; box-shadow: 0 0 18px rgba(255,61,139,.65) !important; }
+        body.theme-b #view-home button[onclick="switchTab('game')"] { background: rgba(18,18,42,.94) !important; border: 2px solid #00D4FF !important; box-shadow: 0 0 18px rgba(0,212,255,.65) !important; }
         body.theme-b #view-home button[onclick="switchTab('menu')"] *, body.theme-b #view-home button[onclick="switchTab('game')"] span { color: #fff !important; text-shadow: none !important; filter: none !important; }
-        #neon-bg .float { animation: blockFloat 5s ease-in-out infinite alternate; }
-        @keyframes blockFloat { from { transform: translateY(-9px); } to { transform: translateY(11px); } }
+        body.theme-b #view-home .countdown-overlay .flex span, body.theme-b #view-home #countdown-status { font-size: 11px !important; }
+        #neon-bg .float { animation: blockFall 12s steps(60) infinite; }
+        @keyframes blockFall { from { transform: translateY(var(--from)); } to { transform: translateY(var(--to)); } }
     </style>
 </head>
 <body class="theme-b min-h-screen flex flex-col items-center relative">
@@ -1642,11 +1643,11 @@
                     }
                 });
             });
-            // 떠다니는 블록: [x, y, 칸 크기, 색, 모양]
+            // 위에서 아래로 떨어지는 블록: [x, y(출발 순서를 흩는 값), 칸 크기, 색, 모양]
             const S1 = [[0, 0], [0, 1], [1, 1], [1, 2]], I = [[0, 0], [1, 0], [2, 0], [3, 0]], L = [[0, 0], [0, 1], [0, 2], [1, 2]], T = [[0, 0], [1, 0], [2, 0], [1, 1]];
             const floats = [[40, 40, 16, C.red, S1], [30, 150, 15, C.cyan, I], [310, 30, 17, C.blue, S1], [250, 150, 12, C.yellow, L], [330, 215, 17, C.pink, L],
                             [92, 255, 13, C.purple, T], [262, 305, 13, C.green, S1], [20, 330, 12, C.pink, L], [320, 390, 10, C.cyan, I]]
-                .map(([x, y, z, c, shape], i) => `<g class="float" style="animation-delay:${-i * .8}s">${glow(c, shape.map(([a, b]) => cube(x + a * z, y + b * z, z, c)).join(''))}</g>`)
+                .map(([x, y, z, c, shape], i) => `<g class="float" style="--from:${-y - z * 5}px;--to:${820 - y}px;animation-duration:${9 + (i % 4) * 2}s;animation-delay:${-(i * 2.7) % 13}s">${glow(c, shape.map(([a, b]) => cube(x + a * z, y + b * z, z, c)).join(''))}</g>`)
                 .join('');
             document.getElementById('neon-bg').innerHTML = `
                 <svg viewBox="-400 0 1200 800" preserveAspectRatio="xMidYMax slice">
